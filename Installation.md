@@ -1,4 +1,3 @@
-# Installation
 
 1. Download the Github repository, either the main branch or a tagged branch eg. `1.0.0`
    <br><img alt="download the repo" src="https://cdn.discordapp.com/attachments/360062738615107605/870873704081535016/unknown.png" height="250"/>
