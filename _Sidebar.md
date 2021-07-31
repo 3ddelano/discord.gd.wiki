@@ -1,4 +1,4 @@
-### [Home](./Welcome)
+### [Welcome](./Welcome)
 ### [Installation](./Installation)
 ### [Getting Started](./Getting_Started)
 ### [Documentation](./Documentation)
