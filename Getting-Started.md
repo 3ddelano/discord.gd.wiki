@@ -1,4 +1,3 @@
-# Getting Started
 
 After the [installation](./Installation), add the `DiscordBot` node as a child to any node.
 <br><img alt="create node window" src="https://cdn.discordapp.com/attachments/360062738615107605/870882234096300093/unknown.png" height="250" />
