@@ -1,14 +1,14 @@
 > # Classes
 * ### [DiscordBot](#class-discordbot)
-* ### [Message](#Message)
-* ### [User](#User)
-* ### [Embed](#Embed)
-* ### [Helpers](#Helpers)
-> ##### Classes not explicitly mentioned are of type Dictionary
+* ### [Message](#class-message)
+* ### [User](#class-user)
+* ### [Embed](#class-embed)
+* ### [Helpers](#class-helpers)
+
+> Note: Classes not explicitly mentioned are of type Dictionary
 
 <br>
 <br>
-
 
 
 > # Class: DiscordBot
@@ -32,7 +32,7 @@ The main Node which interacts with the Discord API.
   
 
 ## Methods
-  | Type          | Definition                                                                               |
+  | Returns       | Definition                                                                               |
   | ------------- | ---------------------------------------------------------------------------------------- |
   | void          | [login()](#discordbot-login)                                                             |
   | Message       | [send(message: Message, content, options?: Dictionary)](#discordbot-send)                |
@@ -50,7 +50,7 @@ The main Node which interacts with the Discord API.
   * guild_delete(bot: DiscordBot, guild_id: String)
 
 ## Method Descriptions
-* ### <a name="discordbot-login"></a>login()
+* ### <a name="discordbot-login"></a>login() -> void
     Connects the bot to the Discord websocket gateway.
     > Note: If you want to set `DiscordBot.INTENTS` to a custom value, set it before calling `DiscordBot.login()`
     > Note: The bot's `DiscordBot.TOKEN` must be set prior to calling `DiscordBot.login()`
@@ -59,8 +59,6 @@ The main Node which interacts with the Discord API.
 * ### <a name="discordbot-send"></a>send(message: Message, content, options?: Dictionary) -> Message:
     Sends a message to the channel with the same id as message.channel_id
     
-    #### @returns: Message, the new message
-
     | Type                     | Parameter | Description                                                                                                      |
     | ------------------------ | --------- | ---------------------------------------------------------------------------------------------------------------- |
     | Message                  | message   | The message from which to extract the channel_id                                                                 |
@@ -73,7 +71,7 @@ The main Node which interacts with the Discord API.
         embeds?: Array of Embed,
         files?: Array of Dictionary(File)
         tts?: bool,
-        allowed_mentions?: Dictionary (See [Allowed Mentions](https://discord.com/developers/docs/resources/channel#allowed-mentions-object)) ,
+        allowed_mentions?: Dictionary (See https://discord.com/developers/docs/resources/channel#allowed-mentions-object)
     }
     ```
 
@@ -179,8 +177,6 @@ The main Node which interacts with the Discord API.
 * ### <a name="discordbot-edit"></a>edit(message: Message, content, options?: Dictionary) -> Message:
     Edits the message with same id as message.id
 
-    #### @returns: Message, the new message
-
     | Type                     | Parameter | Description                                                                                                      |
     | ------------------------ | --------- | ---------------------------------------------------------------------------------------------------------------- |
     | Message                  | message   | The message to be edited                                                                                         |
@@ -223,14 +219,11 @@ The main Node which interacts with the Discord API.
 * ### <a name="discordbot-reply"></a>reply(message: Message, content, options?: Dictionary) -> Message:
     Replies to a message
 
-    #### @returns: Message, the new message
-
     > Note: The `content` and `options` are same as DiscordBot.send()
 
 * ### <a name="discordbot-start-thread"></a>start_thread(message: Message, name: String, duration?: int) -> Dictionary:
-    Creates a new thread with name as `name`, archive duration as `duration` and with the starter message as `message`
-
-    #### @returns: Dictionary, the new thread channel
+    Creates a new thread with name as `name`, archive duration as `duration` and with the starter message as `message`.
+    It returns the information of the new thread.
 
     #### Examples
     Start a new thread with the name as discord.gd
@@ -240,14 +233,13 @@ The main Node which interacts with the Discord API.
     
 * ### <a name="discordbot-get-guild-icon"></a>get_guild_icon(guild_id: String, size?: int) -> PoolByteArray:
     Gets the guild icon of the guild with id as `guild_id`
-
-    #### @returns: PoolByteArray, the raw bytes of the guild icon image
+    It returns the raw bytes of the guild icon image.
 
     | Type | Parameter | Defaults | Description                                                                          |
     | ---- | --------- | -------- | ------------------------------------------------------------------------------------ |
     | int  | size      | 256      | The size of the guild icon image. One of 16, 32, 64, 128, 256, 512, 1024, 2048, 4096 |
 
-    > Note: To get the guild_icon as Image or ImageTexture use Helpers.to_png_image() and Helpers.to_image_texture()
+    > Note: To get the guild_icon as an Image or ImageTexture use Helpers.to_png_image() and Helpers.to_image_texture()
 
     #### Examples
     Get the guild icon as an Image
@@ -300,3 +292,515 @@ The main Node which interacts with the Discord API.
         }
     })
     ```
+
+<br>
+<br>
+<br>
+<br>
+
+> # Class: Message
+##### Inherits: None
+```
+Represents a message from, or to Discord.
+```
+
+## Description
+  Stores all the data related to a message from Discord. It also has a few methods to manage the data in the message. 
+
+> Note: To print a Message, use Message.print() instead of print(Message)
+
+## Properties (See [Discord Message Structure](https://discord.com/developers/docs/resources/channel#message-object-message-structure))
+| Type       | Name               | Defaults | Description                                                                                                                                                                                     |
+| ---------- | ------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| String     | id                 | ""       | The id of the message                                                                                                                                                                           |
+| String     | channel_id         | ""       | The id of the channel from which the message originated                                                                                                                                         |
+| String     | guild_id           | ""       | The id of the guild from which the message originated                                                                                                                                           |
+| User       | author             | {}       | The User from which the message originated                                                                                                                                                      |
+| Dictionary | member             | {}       | The partial guild member from which the message originated                                                                                                                                      |
+| String     | content            | ""       | The text content of the message                                                                                                                                                                 |
+| String     | timestamp          | ""       | ISO8601 timestamp when the message was sent                                                                                                                                                     |
+| String     | edited_timestamp   | ""       | ISO8601 timestamp when the message was edited (or null if never)                                                                                                                                |
+| bool       | tts                | false    | Whether or not the message is text to speech                                                                                                                                                    |
+| bool       | mention_everyone   | false    | Whether or not the message mentions everyone                                                                                                                                                    |
+| Array      | mentions           | []       | An Array of user objects, with an additional partial member field                                                                                                                               |
+| Array      | mention_roles      | []       | An Array of roles mentioned in the message (See [Discord Role Structure](https://discord.com/developers/docs/topics/permissions#role-object-role-structure))                                    |
+| Array      | mention_channels   | []       | An Array of channels mentioned in the message (See [Discord Channel Mention Structure](https://discord.com/developers/docs/resources/channel#channel-mention-object-channel-mention-structure)) |
+| Array      | attachments        | []       | An Array of attachments in the message                                                                                                                                                          |
+| Array      | embeds             | []       | An Array of embeds in the message                                                                                                                                                               |
+| Array      | reactions          | []       | An Array of reactions of the message (See [Discord Reaction Structure](https://discord.com/developers/docs/resources/channel#reaction-object-reaction-structure))                               |
+| bool       | pinned             | false    | Whether or not the message is pinned                                                                                                                                                            |
+| String     | type               | ""       | The type of the message                                                                                                                                                                         |
+| Dictionary | message_reference  | {}       | Data showing the source of a crosspost, channel follow add, pin or message reply                                                                                                                |
+| Dictionary | referenced_message | {}       | The message associated with the message_reference                                                                                                                                               |
+
+## Methods
+  | Returns | Definition                                                                                                   |
+  | ------- | ------------------------------------------------------------------------------------------------------------ |
+  | void    | [print()](#message-print)                                                                                    |
+  | void    | [slice_attachments(index: int, delete_count?: int, replace_attachments?: Array)](#message-slice-attachments) |
+
+## Method Descriptions
+* ### <a name="message-print"></a>print() -> void
+    Prints the Message
+    > Note: Use this instead of `print(Message)`
+
+* ### <a name="message-slice-attachments"></a>slice_attachments(index: int, delete_count?: int, replace_attachments?: Array) -> void
+    Removes, replaces, and inserts attachmets in the Message.
+    
+    > Note: The maximum file size of the Message must be less than 8MB
+
+    | Type  | Parameter           | Defaults | Description                                                                |
+    | ----- | ------------------- | -------- | -------------------------------------------------------------------------- |
+    | int   | index               | Required | The index of the first attachment in the Message.attachments to be removed |
+    | int   | delete_count        | 1        | The number of attachments to remove                                        |
+    | Array | replace_attachments | []       | The replacing attachments, an array of Dictionary(Attachment)              |
+
+    Dictionary(Attachment): Dictionary (See [Discord Message Attachment Structure](https://discord.com/developers/docs/resources/channel#attachment-object-attachment-structure))
+    ```GDScript
+    {
+        id: String, the id of the attachment,
+        filename: String, the name of the file attached,
+        content_type: String, MIME type of the file,
+        size: int, size of the file in bytes,
+        url: String, source url of the file
+        proxy_url: String, a proxied url of the file,
+        height?: int, height of file (if image),
+        width?: int, width of file (if image)
+        
+    }
+    ```
+<br>
+<br>
+<br>
+<br>
+
+> # Class: User
+##### Inherits: None
+```
+Represents a user on Discord.
+```
+
+## Description
+  Stores all the data related to a user from Discord. It also has a few methods to manage the user data. 
+
+## Properties (See [Discord User Structure](https://discord.com/developers/docs/resources/user#user-object-user-structure))
+| Type   | Name          | Description                                                                                                                                         |
+| ------ | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| String | id            | The id of the user                                                                                                                                  |
+| String | username      | The username of the user                                                                                                                            |
+| String | discriminator | The discriminator of the user                                                                                                                       |
+| String | avatar        | The avatar hash of the user                                                                                                                         |
+| bool   | bot           | Whether or not the user is a bot                                                                                                                    |
+| bool   | system        | Wheter or not the user is an Official Discord System user                                                                                           |
+| bool   | mfa_enabled   | Whether or not the user has two factor enabled on their account                                                                                     |
+| String | locale        | The chosen language of the user                                                                                                                     |
+| bool   | verified      | Whether or not user's email is verified                                                                                                             |
+| String | email         | The email of the user                                                                                                                               |
+| int    | flags         | The flags of the user (See [Discord User Flags](https://discord.com/developers/docs/resources/user#user-object-user-flags))                         |
+| int    | premium_type  | The type of Nitro subscription of the user (See [Discord Premium Types](https://discord.com/developers/docs/resources/user#user-object-user-flags)) |
+| int    | public_flags  | The public flags of the user (See [Discord User Flags](https://discord.com/developers/docs/resources/user#user-object-user-flags)                   |
+
+## Methods
+  | Returns       | Definition                                                           |
+  | ------------- | -------------------------------------------------------------------- |
+  | PoolByteArray | [get_display_avatar(options?: Dictionary)](#user-get-display-avatar) |
+  | PoolByteArray | [get_default_avatar()](#user-get-default-avatar)                     |
+
+## Method Descriptions
+* ### <a name="user-get-display-avatar"></a>get_display_avatar(options?: Dictionary) -> PoolByteArray
+    Gets the raw bytes of the user's avatar icon
+    > Note: To get the avatar as an Image or ImageTexture use Helpers.to_png_image() and Helpers.to_image_texture()
+
+    options: Dictionary 
+    ```GDScript
+    {
+		format: String, one of webp, png, jpg, jpeg, gif (default png),
+		size: int, one of 16, 32, 64, 128, 256, 512, 1024, 2048, 4096 (default 256),
+		dynamic: bool, if true the format will automatically change to gif 
+                       for animated avatars (default false)
+	}
+    ```
+
+    #### Examples
+    Get the user's avatar as a PNG ImageTexture
+    ```GDScript
+    # Note: The yield is to ensure that the avatar is received
+    var bytes = yield(user.get_display_avatar(), "completed")
+
+    # Convert the bytes to an Image
+    var image = Helpers.to_png_image(bytes)
+
+    # Convert the Image to ImageTexture
+    var texture = Helpers.to_image_texture(image)
+    ```
+
+* ### <a name="user-get-default-avatar"></a>get_default_avatar() -> PoolByteArray
+    Gets the raw bytes of the user's default avatar icon
+    > Note: To get the avatar as an Image or ImageTexture use Helpers.to_png_image() and Helpers.to_image_texture()
+
+<br>
+<br>
+<br>
+<br>
+
+> # Class: Embed
+##### Inherits: None
+```
+Wrapper for an Embed on Discord
+```
+## Description
+  Contains all the data of an embed. It also has a few chainable methods to make creating embeds easy
+
+## Properties (See [Discord Embed Stucture](https://discord.com/developers/docs/resources/channel#embed-object-embed-structure))
+| Type       | Name        | Defaults | Description                                                                                                                       |
+| ---------- | ----------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| String     | title       | ""       | The title of the Embed                                                                                                            |
+| String     | type        | "rich"   | The type of the Embed (See [Discord Embed Types](https://discord.com/developers/docs/resources/channel#embed-object-embed-types)) |
+| String     | description | ""       | The description of the Embed                                                                                                      |
+| String     | url         | ""       | The url of the Embed                                                                                                              |
+| String     | timestamp   | ""       | The ISO8601 timestamp of the Embed (or null)                                                                                      |
+| int        | color       | ""       | The color code of the Embed                                                                                                       |
+| Dictionary | footer      | {}       | Footer information                                                                                                                |
+| Dictionary | image       | {}       | Image information                                                                                                                 |
+| Dictionary | thumbnail   | {}       | Thumbnail information                                                                                                             |
+| Dictionary | video       | {}       | Video information                                                                                                                 |
+| Dictionary | provider    | {}       | Provider information                                                                                                              |
+| Dictionary | author      | {}       | Author information                                                                                                                |
+| Dictionary | fields      | {}       | Fields information                                                                                                                |
+
+footer: Dictionary (See [Discord Embed Footer Structure](https://discord.com/developers/docs/resources/channel#embed-object-embed-footer-structure))
+```GDScript
+{
+    text: String, text of the footer,
+    icon_url?: String, url of footer icon,
+    proxy_url?: String, proxied url of footer icon
+}
+```
+
+image: Dictionary (See [Discord Embed Image Structure](https://discord.com/developers/docs/resources/channel#embed-object-embed-image-structure))
+```GDScript
+{
+    url?: String, source url of image,
+    proxy_url?: String, proxied url of image,
+    height?: int, height of image,
+    width?: int, width of image
+}
+```
+
+thumbnail: Dictionary (See [Discord Embed Thumbnail Structure](https://discord.com/developers/docs/resources/channel#embed-object-embed-thumbnail-structure))
+```GDScript
+{
+    url?: String, source url of thumbnail,
+    proxy_url?: String, proxied url of thumbnail,
+    height?: int, height of thumbnail,
+    width?: int, width of thumbnail
+}
+```
+
+video: Dictionary (See [Discord Embed Video Structure](https://discord.com/developers/docs/resources/channel#embed-object-embed-video-structure))
+```GDScript
+{
+    url?: String, source url of video,
+    proxy_url?: String, proxied url of video,
+    height?: int, height of video,
+    width?: int, width of video
+}
+```
+
+provider: Dictionary (See [Discord Embed Provider Structure](https://discord.com/developers/docs/resources/channel#embed-object-embed-provider-structure))
+```GDScript
+{
+    name?: String, name of provider
+    url?: String, url of provider,
+}
+```
+
+author: Dictionary (See [Discord Embed Author Structure](https://discord.com/developers/docs/resources/channel#embed-object-embed-author-structure))
+```GDScript
+{
+    name?: String, name of author,
+    url?: String, url of author,
+    icon_url?: String, url of author icon,
+    proxy_url?: String, proxied url of author icon
+}
+```
+
+field: Dictionary (See [Discord Embed Field Structure](https://discord.com/developers/docs/resources/channel#embed-object-embed-field-structure))
+```GDScript
+{
+    name: String, name of the field,
+    value: String, value of the field,
+    inline?: bool, whether or not this field should display inline
+}
+```
+
+## Methods
+  | Returns | Definition                                                                                              |
+  | ------- | ------------------------------------------------------------------------------------------------------- |
+  | Embed   | [set_title(title: String)](#embed-set-title)                                                            |
+  | Embed   | [set_type(type: String)](#embed-set-type)                                                               |
+  | Embed   | [set_description(description: String)](#embed-set-description)                                          |
+  | Embed   | [set_url(url: String)](#embed-set-url)                                                                  |
+  | Embed   | [set_timestamp(timestamp: String)](#embed-set-timestamp)                                                |
+  | Embed   | [set_color(color: Variant)](#embed-set-color)                                                           |
+  | Embed   | [set_footer(text: String, icon_url?: String, proxy_icon_url?: String)](#embed-set-footer)               |
+  | Embed   | [set_image(url: String, width?: int, height?: int, proxy_url?: String)](#embed-set-image)               |
+  | Embed   | [set_thumbnail(url: String, width?: int, height?: int, proxy_url?: String)](#embed-set-thumbnail)       |
+  | Embed   | [set_video(url: String, width?: int, height?: int, proxy_url?: String)](#embed-set-video)               |
+  | Embed   | [set_provider(name: String, url?: String)](#embed-set-provider)                                         |
+  | Embed   | [set_author(name: String, url?: String, icon_url?: String, proxy_icon_url?: String)](#embed-set-author) |
+  | Embed   | [add_field(name: String, value: String, inline?: bool)](#embed-add-field)                               |
+  | Embed   | [slice_fields(index: int, delete_count?: int, replace_fields?: Array)](#embed-slice-fields)             |
+  | void    | [print()](#embed-print)                                                                                 |
+
+  > Note: Getters are also defined for the above function which all return Dictionary
+
+  > Note: All set methods and add_fields return the Embed itself, so chaining of methods is possible
+
+## Method Descriptions
+* ### <a name="embed-set-title"></a>set_title(title: String) -> Embed
+    Sets the title of the Embed
+
+* ### <a name="embed-set-type"></a>set_type(type: String) -> Embed
+    Sets the type of the Embed
+
+* ### <a name="embed-set-description"></a>set_description(description: String) -> Embed
+    Sets the description of the Embed
+
+* ### <a name="embed-set-url"></a>set_url(url: String) -> Embed
+    Sets the url of the Embed
+
+* ### <a name="embed-set-timestamp"></a>set_timestamp(timestamp: String) -> Embed
+    Sets the timestamp of the Embed
+    
+    #### Examples
+    Set the timestamp of an embed to the current ISO8601 timestamp
+    
+    ```GDScript
+    var embed = Embed.new().set_timestamp()
+    ```
+
+* ### <a name="embed-set-color"></a>set_color(color: Variant) -> Embed
+    Sets the color of the Embed
+
+    color: Array, Supports RGB color,
+           String, supports HEX color,
+           int, supports decimal integer
+    
+    #### Examples
+    An rgb color
+    ```GDScript
+    var embed = Embed().new().set_color([255, 0, 255])
+    ```
+
+    A hex color
+    ```GDScript
+    var embed = Embed().new().set_color("#ff55ff")
+    ```
+
+    A decimal color
+    ```GDScript
+    var embed = Embed().new().set_color(16711935)
+    ```
+
+* ### <a name="embed-set-footer"></a>set_footer(text: String, icon_url?: String, proxy_icon_url?: String) -> Embed
+    Sets the footer of the Embed
+
+    | Type   | Parameter      | Description                    |
+    | ------ | -------------- | ------------------------------ |
+    | String | text           | The text of the footer         |
+    | String | icon_url       | The url of footer icon         |
+    | String | proxy_icon_url | The proxied url of footer icon |
+
+* ### <a name="embed-set-image"></a>set_image(url: String, width?: int, height?: int, proxy_url?: String) -> Embed
+    Sets the image of the Embed
+
+    | Type   | Parameter | Description                    |
+    | ------ | --------- | ------------------------------ |
+    | String | url       | The url of embed image         |
+    | int    | width     | The width of embed image       |
+    | int    | height    | The height url of embed image  |
+    | String | proxy_url | The proxied url of embed image |
+
+* ### <a name="embed-set-thumbnail"></a>set_thumbnail(url: String, width?: int, height?: int, proxy_url?: String) -> Embed
+    Sets the thumbnail of the Embed
+
+    | Type   | Parameter | Description                        |
+    | ------ | --------- | ---------------------------------- |
+    | String | url       | The url of embed thumbnail         |
+    | int    | width     | The width of embed thumbnail       |
+    | int    | height    | The height url of embed thumbnail  |
+    | String | proxy_url | The proxied url of embed thumbnail |
+
+* ### <a name="embed-set-video"></a>set_video(url: String, width?: int, height?: int, proxy_url?: String) -> Embed
+    Sets the video of the Embed
+
+    | Type   | Parameter | Description                    |
+    | ------ | --------- | ------------------------------ |
+    | String | url       | The url of embed video         |
+    | int    | width     | The width of embed video       |
+    | int    | height    | The height url of embed video  |
+    | String | proxy_url | The proxied url of embed video |
+
+* ### <a name="embed-set-provider"></a>set_provider(name: String, url?: String) -> Embed
+    Sets the provider of the Embed
+
+    | Type   | Parameter | Description                |
+    | ------ | --------- | -------------------------- |
+    | String | name      | The name of embed provider |
+    | String | url       | The url of embed provider  |
+
+* ### <a name="embed-set-author"></a>set_author(name: String, url?: String, icon_url?: String, proxy_icon_url?: String) -> Embed
+    Sets the author of the Embed
+
+    | Type   | Parameter      | Description                    |
+    | ------ | -------------- | ------------------------------ |
+    | String | name           | The name of embed author       |
+    | String | url            | The url of embed author        |
+    | String | icon_url       | The url of author icon         |
+    | String | proxy_icon_url | The proxied url of author icon |
+
+    #### Examples
+    Set the author of an Embed
+    ```GDScript
+    var embed = Embed.new().set_author("Delano Lourenco", "https://url_to_image_file.png")
+    ```
+
+* ### <a name="embed-add-field"></a>add_field(name: String, value: String, inline?: bool) -> Embed
+    Sets the field of the Embed
+
+    > Note: An Embed can have a max of 25 fields
+
+    | Type   | Parameter | Description                                     |
+    | ------ | --------- | ----------------------------------------------- |
+    | String | name      | The name of the embed field                     |
+    | String | value     | The value of the  embed field                   |
+    | bool   | inline    | Whether or not this field should display inline |
+
+    #### Examples
+    Add multiple fields to an Embed
+    ```GDScript
+    # Make the embed
+    var embed = Embed.new()
+    embed.add_field('field 1', 'text 1')
+    embed.add_field('field 2', 'text 2')
+    embed.add_field('field 3', 'inline text 1', true)
+    embed.add_field('field 4', 'inline text 1', true)
+
+    # Send the embed
+    bot.send(message, {"embeds": [embed]})
+    ```
+
+* ### <a name="embed-slice-fields"></a>slice_fields(index: int, delete_count?: int, replace_fields?: Array) -> Embed
+    Removes, replaces, and inserts fields in the Embed.
+    
+    | Type  | Parameter      | Defaults | Description                                                     |
+    | ----- | -------------- | -------- | --------------------------------------------------------------- |
+    | int   | index          | Required | The index of the first field in the Embeds.fields to be removed |
+    | int   | delete_count   | 1        | The number of fields to remove                                  |
+    | Array | replace_fields | []       | The replacing fields, an array of Dictionary(field)             |
+
+    Dictionary(field): Dictionary
+    ```GDScript
+    {
+        name: String, name of the field,
+        value: String, value of the field,
+        inline?: bool, whether or not this field should display inline
+    }
+    ```
+
+* ### <a name="embed-print"></a>print() -> void
+    Prints the Embed
+
+    > Note: To print an Embed, use Embed.print() instead of print(Embed)
+
+<br>
+<br>
+<br>
+<br>
+
+> # Class: Helpers
+##### Inherits: None
+```
+General purpose functions
+```
+## Description
+  General purpose functions which Discord.gd makes use of.
+
+## Static Methods
+| Returns      | Definition                                                         |
+| ------------ | ------------------------------------------------------------------ |
+| bool         | [is_num(value: Variant)](#helpers-is-num)                          |
+| bool         | [is_str(value: Variant)](#helpers-is-str)                          |
+| bool         | [is_valid_str(value: Variant)](#helpers-is-valid-str)              |
+| String       | [make_iso_string(datetime?: Dictionary)](#helpers-make-iso-string) |
+| void         | [print_dict(to_print: Dictionary)](#helpers-print-dict)            |
+| void         | [save_dict(to_save: Dictionary)](#helpers-save-dict)               |
+| Image        | [to_png_image(png_bytes: PoolByteArray)](#helpers-to-png-image)    |
+| ImageTexture | [to_image_texture(image: Image)](#helpers-to-image-texture)        |
+
+## Method Descriptions
+* ### <a name="helpers-is-num"></a>is_num(value: Variant) -> bool
+    Whether a given variable is an integer or a float.
+    
+    #### Examples
+    ```GDScript
+    print(Helpers.is_num(15)) # Prints true
+
+	print(Helpers.is_num(15.5)) # Prints true
+
+	print(Helpers.is_num("15")) # Prints false
+    ```
+
+* ### <a name="helpers-is-str"></a>is_str(value: Variant) -> bool
+    Returns true if a given variable is a String
+    
+    #### Examples
+    ```GDScript
+    print(Helpers.is_num(15)) # Prints false
+
+    print(Helpers.is_num("")) # Prints true
+
+	print(Helpers.is_num("15")) # Prints true
+    ```
+
+* ### <a name="helpers-is-valid-str"></a>is_valid_str(value: Variant) -> bool
+    Returns true if a given variable is a String and has length of 1 or more characters
+    
+    #### Examples
+    ```GDScript
+    print(Helpers.is_valid_str("")) # Prints true
+
+	print(Helpers.is_valid_str("")) # Prints false
+    ```
+
+* ### <a name="helpers-make-iso-str"></a>make_iso_string(datetime?: Dictionary) -> String
+Returns a ISO8601 timestamp as a String
+
+| Type   | Parameter | Default               | Description                                                                                                           |
+| ------ | --------- | --------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| String | datetime  | OS.get_datetime(true) | A Dictionary with keys: year, month, day, weekday, dst (Daylight Savings Time), hour, minute, second. (UTC time zone) |
+|        |
+
+* ### <a name="helpers-print-dict"></a>print_dict(to_print: Dictionary) -> void
+Pretty prints a Dictionary
+
+> Note: This is the same as doing `print(JSON.print(to_print, "\t"))`
+
+* ### <a name="helpers-save-dict"></a>save_dict(to_save: Dictionary, filename?: String) -> void
+Saves a Dictionary as a JSON file to the `user://` directory. This helps viewing large dictionaries which result in outpul overflow when printing.
+
+| Type       | Parameter | Default    | Description                |
+| ---------- | --------- | ---------- | -------------------------- |
+| Dictionary | to_save   | REQUIRED   | The dictionary to be saved |
+| String     | filename  | saved_dict | The name of the JSON file  |
+
+> Note: `user://` directory is located at `%appdata%/Godot/app_userdata/PROJECT_NAME_HERE/`
+
+* ### <a name="helpers-to-png-image"></a>to_png_image(png_bytes: PoolByteArray) -> Image
+Converts the raw bytes of a PNG image to a Image
+
+* ### <a name="helpers-to-image-texture"></a>to_image_texture(image: Image) -> ImageTexture
+Converts an Image to a ImageTexture
+
+#### [Goto Top](#class-discordbot)
