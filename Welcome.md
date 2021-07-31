@@ -3,7 +3,7 @@
 
 ## Table of contents
 
-* ### [Installation](../Installation)
-* ### [Getting Started](../Getting Started)
-* ### [Documentation](../Documentation)
-* ### [Examples](../Examples)
+* ### [Installation](./Installation)
+* ### [Getting Started](./Getting-Started)
+* ### [Documentation](./Documentation)
+* ### [Examples](./Examples)
