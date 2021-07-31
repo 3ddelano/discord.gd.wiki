@@ -1,5 +1,5 @@
 ### [Welcome](./Welcome)
 ### [Installation](./Installation)
-### [Getting Started](./Getting_Started)
+### [Getting Started](./Getting-Started)
 ### [Documentation](./Documentation)
-### [Quick Code Snippets](./Quick_Code_Snippets)
+### [Quick Code Snippets](./Quick-Code-Snippets)
