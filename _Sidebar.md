@@ -2,4 +2,3 @@
 ### [Installation](./Installation)
 ### [Getting Started](./Getting-Started)
 ### [Documentation](./Documentation)
-### [Quick Code Snippets](./Quick-Code-Snippets)
