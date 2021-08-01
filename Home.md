@@ -6,4 +6,4 @@
 * ### [Installation](./Installation)
 * ### [Getting Started](./Getting-Started)
 * ### [Documentation](./Documentation)
-* ### [Examples](./Examples)
+* ### [Examples](https://github.com/3ddelano/discord_gd_examples)
