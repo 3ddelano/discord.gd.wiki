@@ -37,6 +37,7 @@ The main Node which interacts with the Discord API.
   | void          | [login()](#discordbot-login)                                                             |
   | Message       | [send(message: Message, content, options?: Dictionary)](#discordbot-send)                |
   | Message       | [edit(message: Message, content, options?: Dictionary)](#discordbot-edit)                |
+  | Variant       | [delete(message: Message)](#discordbot-delete)                                           |
   | Message       | [reply(message: Message, content, options?: Dictionary)](#discordbot-reply)              |
   | Dictionary    | [start_thread(message: Message, name: String, duration?: int)](#discordbot-start-thread) |
   | PoolByteArray | [get_guild_icon(guild_id: String, size?: int)](#discordbot-get-guild-icon)               |
@@ -214,6 +215,30 @@ The main Node which interacts with the Discord API.
 
     # Edit the msg
     bot.edit(msg, {"embeds": [embed]})
+    ```
+
+* ### <a name="discordbot-delete"></a>delete(message: Message) -> Variant:
+    Deletes the message with same id as message.
+
+    The function returns `true` if the message is deleted, otherwise it returns a `Dictionary` having keys: code and error.
+
+    > Note: The bot should have `MANAGE_MESSAGES` permission inorder to delete messages of other users.
+    
+    #### Examples
+    Delete a message sent by the bot
+    ```GDScript
+    # Send a new message
+    # Note: The yield is to ensure that the message is sent
+    var msg = yield(bot.send(message, "This message will be delete"), "completed")
+
+    # Delete the sent message
+    var res = yield(bot.delete(msg), "completed")
+    ```
+
+    Delete a message sent by a user
+    ```GDScript
+    # Delete the message
+    var res = yield(bot.delete(message), "completed")
     ```
 
 * ### <a name="discordbot-reply"></a>reply(message: Message, content, options?: Dictionary) -> Message:
@@ -775,17 +800,17 @@ General purpose functions
     ```
 
 * ### <a name="helpers-make-iso-str"></a>make_iso_string(datetime?: Dictionary) -> String
-Returns a ISO8601 timestamp as a String
+    Returns a ISO8601 timestamp as a String
 
-| Type   | Parameter | Default               | Description                                                                                                           |
-| ------ | --------- | --------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| String | datetime  | OS.get_datetime(true) | A Dictionary with keys: year, month, day, weekday, dst (Daylight Savings Time), hour, minute, second. (UTC time zone) |
-|        |
+    | Type   | Parameter | Default               | Description                                                                                                           |
+    | ------ | --------- | --------------------- | --------------------------------------------------------------------------------------------------------------------- |
+    | String | datetime  | OS.get_datetime(true) | A Dictionary with keys: year, month, day, weekday, dst (Daylight Savings Time), hour, minute, second. (UTC time zone) |
+    |        |
 
 * ### <a name="helpers-print-dict"></a>print_dict(to_print: Dictionary) -> void
-Pretty prints a Dictionary
+    Pretty prints a Dictionary
 
-> Note: This is the same as doing `print(JSON.print(to_print, "\t"))`
+    > Note: This is the same as doing `print(JSON.print(to_print, "\t"))`
 
 * ### <a name="helpers-save-dict"></a>save_dict(to_save: Dictionary, filename?: String) -> void
 Saves a Dictionary as a JSON file to the `user://` directory. This helps viewing large dictionaries which result in outpul overflow when printing.
