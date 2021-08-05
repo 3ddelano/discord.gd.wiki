@@ -45,10 +45,25 @@ The main Node which interacts with the Discord API.
 
 ## Signals
   * bot_ready(bot: DiscordBot)
+    <br>Emitted when the bot is logged in to Discord.
+    <br>**bot**: The Discord bot itself
   * message_create(bot: DiscordBot, message: Message, channel: Dictionary)
+    <br>Emitted when the bot receives a new message.
+    <br>**bot**: The Discord bot itself
+    <br>**message**: The message that was received
+    <br>**channel**: The channel in which the message was received
   * message_delete(bot: DiscordBot, message: Dictionary)
+    <br>Emitted when any message was deleted.
+    <br>**bot**: The Discord bot itself
+    <br>**message**: The message that was deleted
   * guild_create(bot: DiscordBot, guild: Dictionary)
+    Emitted when the bot joins a new guild
+    <br>**bot**: The Discord bot itself
+    <br>**guild**: The guild that was just joined
   * guild_delete(bot: DiscordBot, guild_id: String)
+    Emitted when the bot leaves a guild
+    <br>**bot**: The Discord bot itself
+    <br>**guild_id**: The id of the guild that was left
 
 ## Method Descriptions
 * ### <a name="discordbot-login"></a>login() -> void
