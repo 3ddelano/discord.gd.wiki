@@ -809,7 +809,7 @@ General purpose functions
     
     #### Examples
     ```GDScript
-    print(Helpers.is_valid_str("")) # Prints true
+    print(Helpers.is_valid_str("15")) # Prints true
 
 	print(Helpers.is_valid_str("")) # Prints false
     ```
