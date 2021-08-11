@@ -143,7 +143,7 @@ The main Node which interacts with the Discord API.
     ```GDScript
     # Read the image file
     var file = File.new()
-    file.open("res://icon.png", File.Read)
+    file.open("res://icon.png", File.READ)
     
     # Get the raw bytes as a PoolByteArray
     var file_data = file.get_buffer(file.get_len())
