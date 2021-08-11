@@ -441,20 +441,48 @@ Represents a user on Discord.
 | int    | public_flags  | The public flags of the user (See [Discord User Flags](https://discord.com/developers/docs/resources/user#user-object-user-flags)                   |
 
 ## Methods
-  | Returns       | Definition                                                           |
-  | ------------- | -------------------------------------------------------------------- |
-  | PoolByteArray | [get_display_avatar(options?: Dictionary)](#user-get-display-avatar) |
-  | PoolByteArray | [get_default_avatar()](#user-get-default-avatar)                     |
+  | Returns       | Definition                                                                   |
+  | ------------- | ---------------------------------------------------------------------------- |
+  | String        | [get_display_avatar_url(options?: Dictionary)](#user-get-display-avatar-url) |
+  | String        | [get_default_avatar_url()](#user-get-default-avatar-url)                     |
+  | PoolByteArray | [get_display_avatar(options?: Dictionary)](#user-get-display-avatar)         |
+  | PoolByteArray | [get_default_avatar()](#user-get-default-avatar)                             |
 
 ## Method Descriptions
-* ### <a name="user-get-display-avatar"></a>get_display_avatar(options?: Dictionary) -> PoolByteArray
-    Gets the raw bytes of the user's avatar icon
-    > Note: To get the avatar as an Image or ImageTexture use Helpers.to_png_image() and Helpers.to_image_texture()
+* ### <a name="user-get-display-avatar-url"></a>get_display_avatar_url(options?: Dictionary) -> String
+    Gets the url of the user's avatar icon
+    > Note: If the user has no avatar set, the default avatar url will be returned
 
     options: Dictionary 
     ```GDScript
     {
-		format: String, one of webp, png, jpg, jpeg, gif (default png),
+		format: String, one of "webp", "png", "jpg", "jpeg", "gif" (default "png"),
+		size: int, one of 16, 32, 64, 128, 256, 512, 1024, 2048, 4096 (default 256),
+		dynamic: bool, if true the format will automatically change to gif 
+                       for animated avatars (default false)
+	}
+    ```
+
+    #### Examples
+    Use the user's avatar image in an embed
+    ```GDScript
+    var avatar_url = message.author.get_display_avatar_url()
+    var embed = Embed.new().set_image(avatar_url)
+    bot.send(message, {"embeds": [embed]})
+    ```
+
+* ### <a name="user-get-default-avatar-url"></a>get_default_avatar_url() -> String
+    Gets the url of the user's default avatar icon
+    
+* ### <a name="user-get-display-avatar"></a>get_display_avatar(options?: Dictionary) -> PoolByteArray
+    Gets the raw bytes of the user's avatar icon
+    > Note: To get the avatar as an Image or ImageTexture use Helpers.to_png_image() and Helpers.to_image_texture()
+    > Note: If the user has no avatar set, the default avatar will be returned
+
+    options: Dictionary 
+    ```GDScript
+    {
+		format: String, one of "webp", "png", "jpg", "jpeg", "gif" (default "png"),
 		size: int, one of 16, 32, 64, 128, 256, 512, 1024, 2048, 4096 (default 256),
 		dynamic: bool, if true the format will automatically change to gif 
                        for animated avatars (default false)
