@@ -285,7 +285,7 @@ The main Node which interacts with the Discord API.
     Get the guild icon as an Image
     ```GDScript
     # The yield is to ensure that the guild icon is fetched
-    var bytes = yield(bot.get_guild_icon("330264450148073474", {"size": 512}), "completed")
+    var bytes = yield(bot.get_guild_icon("330264450148073474", 512), "completed")
 
     var image = Helpers.to_png_image(bytes)
     ```
@@ -293,7 +293,7 @@ The main Node which interacts with the Discord API.
     Get the guild icon as an ImageTexture
     ```GDScript
     # The yield is to ensure that the guild icon is fetched
-    var bytes = yield(bot.get_guild_icon("330264450148073474", {"size": 512}), "completed")
+    var bytes = yield(bot.get_guild_icon("330264450148073474", 512), "completed")
 
     var image = Helpers.to_png_image(bytes)
     var texture = Helpers.to_image_texture(image)
