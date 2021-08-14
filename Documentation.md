@@ -385,7 +385,7 @@ Represents a message from, or to Discord.
     > Note: Use this instead of `print(Message)`
 
 * ### <a name="message-slice-attachments"></a>slice_attachments(index: int, delete_count?: int, replace_attachments?: Array) -> void
-    Removes, replaces, and inserts attachmets in the Message.
+    Removes, replaces, and inserts attachments in the Message.
     
     > Note: The maximum file size of the Message must be less than 8MB
 
