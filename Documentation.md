@@ -4,6 +4,11 @@
 * ### [User](#class-user)
 * ### [Embed](#class-embed)
 * ### [Helpers](#class-helpers)
+* ### [Bitfield](#class-bitfield)
+* ### [MessageFlags](#class-messageflags)
+* ### [DiscordInteraction](#class-discordinteraction)
+* ### [MessageActionRow](#class-messageactionrow)
+* ### [MessageButton](#class-messagebutton)
 
 > Note: Classes not explicitly mentioned are of type Dictionary
 
@@ -57,13 +62,17 @@ The main Node which interacts with the Discord API.
     <br>**bot**: The Discord bot itself
     <br>**message**: The message that was deleted
   * guild_create(bot: DiscordBot, guild: Dictionary)
-    Emitted when the bot joins a new guild
+    <br>Emitted when the bot joins a new guild
     <br>**bot**: The Discord bot itself
     <br>**guild**: The guild that was just joined
   * guild_delete(bot: DiscordBot, guild_id: String)
-    Emitted when the bot leaves a guild
+    <br>Emitted when the bot leaves a guild
     <br>**bot**: The Discord bot itself
     <br>**guild_id**: The id of the guild that was left
+  * interaction_create(bot: DiscordBot, interaction: DiscordInteraction)
+    <br>Emitted when a new interaction is created
+    <br>**bot**: The Discord bot itself
+    <br>**interaction**: The interaction which was created
 
 ## Method Descriptions
 * ### <a name="discordbot-login"></a>login() -> void
@@ -870,5 +879,384 @@ Converts the raw bytes of a PNG image to a Image
 
 * ### <a name="helpers-to-image-texture"></a>to_image_texture(image: Image) -> ImageTexture
 Converts an Image to a ImageTexture
+
+<br>
+<br>
+<br>
+<br>
+
+> # Class: BitField
+##### Inherits: None
+```
+Data structure that makes it easier to intract with a bitfield
+```
+## Description
+  A base data structure which defines a bitfield to implement flags and permissions for Discord. 
+
+## Properties
+  | Type       | Name     | Defaults | Description                                         |
+  | ---------- | -------- | -------- | --------------------------------------------------- |
+  | int        | bitfield | 0        | The bitfield of the packed bits                     |
+  | Dictionary | FLAGS    | {}       | Numeric bitfield flags (Defined in extension class) |
+  
+
+## Methods
+  | Returns    | Definition                         |
+  | ---------- | ---------------------------------- |
+  | Bitfield   | [add(bit)](#bitfield-add)          |
+  | bool       | [any(bit)](#bitfield-any)          |
+  | bool       | [equals(bit)](#bitfield-equals)    |
+  | bool       | [has(bit)](#bitfield-has)          |
+  | Array      | [missing(bit)](#bitfield-missing)  |
+  | Bitfield   | [remove(bit)](#bitfield-remove)    |
+  | Dictionary | [serialize()](#bitfield-serialize) |
+  | Array      | [to_array()](#bitfield-to-array)   |
+  | int        | [resolve(bit)](#bitfield-resolve)  |
+
+
+## Method Descriptions
+* ### <a name="bitfield-add"></a>add(bit) -> Bitfield
+    Adds bit to these ones.
+    | Type    | Parameter | Description       |
+    | ------- | --------- | ----------------- |
+    | Variant | bit       | The bit(s) to add |
+
+    > Note: Here the bit is any data that can be resolved to give a bitfield. This can be:
+    > - A bit number
+    > - A string flag of the bitfield
+    > - An instance of `BitField`
+    > - An Array of data that can be resolved to give a bitfield
+
+* ### <a name="bitfield-any"></a>any(bit) -> bool
+  Checks whether the bitfield has a bit, or any of multiple bits.
+    | Type    | Parameter | Description             |
+    | ------- | --------- | ----------------------- |
+    | Variant | bit       | The bit(s) to check for |
+
+* ### <a name="bitfield-equals"></a>equals(bit) -> bool
+  Checks if this bitfield equals another.
+    | Type    | Parameter | Description             |
+    | ------- | --------- | ----------------------- |
+    | Variant | bit       | The bit(s) to check for |
+
+* ### <a name="bitfield-has"></a>has(bit) -> bool
+  Checks whether the bitfield has a bit, or multiple bits.
+    | Type    | Parameter | Description             |
+    | ------- | --------- | ----------------------- |
+    | Variant | bit       | The bit(s) to check for |
+
+* ### <a name="bitfield-missing"></a>missing(bit) -> Array
+  Gets all given bits that are missing from the bitfield.
+  > Note: Implemented by the extension class.
+
+  | Type    | Parameter | Description             |
+  | ------- | --------- | ----------------------- |
+  | Variant | bit       | The bit(s) to check for |
+
+* ### <a name="bitfield-remove"></a>remove(bit) -> Bitfield
+  Removes bits from these.
+
+  | Type    | Parameter | Description             |
+  | ------- | --------- | ----------------------- |
+  | Variant | bit       | The bit(s) to check for |
+
+* ### <a name="bitfield-serialize"></a>serialize() -> Dictionary
+  Returns a dictionary mapping flag names to a boolean  indicating whether the bit is available.
+
+* ### <a name="bitfield-to-array"></a>to_array() -> Array
+  Returns an Array of flag names based on the bits available.
+
+* ### <a name="bitfield-resolve"></a>resolve(bit) -> int
+  Resolves bitfields to their numeric form.
+  | Type    | Parameter | Description           |
+  | ------- | --------- | --------------------- |
+  | Variant | bit       | The bit(s) to resolve |
+
+<br>
+<br>
+<br>
+<br>
+
+> # Class: MessageFlags
+##### Inherits: BitField
+```
+Data structure that makes it easy to interact with a Message.flags bitfield.
+```
+## Description
+  An extended data structure which defines the flags supported by a Message on Discord.
+
+  > Note: This is a bitfield, so you can use the properties and methods of `BitField`.
+
+<br>
+<br>
+<br>
+<br>
+
+> # Class: DiscordInteraction
+##### Inherits: None
+```
+Represents an interaction.
+```
+## Description
+  Provides methods for replying, updating and follow up to interactions.
+
+## Properties
+  | Type       | Name           | Defaults | Description                                                       |
+  | ---------- | -------------- | -------- | ----------------------------------------------------------------- |
+  | String     | application_id | ""       | The application's id                                              |
+  | String     | channel_id     | ""       | The id of the channel this interaction was sent in                |
+  | String     | guild_id       | ""       | The id of the guild this interaction was sent in                  |
+  | String     | id             | ""       | The interaction's id                                              |
+  | Dictionary | member         | {}       | If this interaction was sent in a guild, the member which sent it |
+  | Message    | message        | {}       | The latest message, if it was fetched.                            |
+  | String     | token          | ""       | The interaction's token                                           |
+  | String     | type           | ""       | The interaction's type                                            |
+  | Dictionary | data           | {}       | descriptions                                                      |
+
+## Methods
+  | Returns | Definition                                                         |
+  | ------- | ------------------------------------------------------------------ |
+  | bool    | [is_message_component()](#discordinteraction-is-message-component) |
+  | bool    | [is_button()](#discordinteraction-is-button)                       |
+  | bool    | [is_select_menu()](#discordinteraction-is-select-menu)             |
+  | bool    | [in_guild()](#discordinteraction-in-guild)                         |
+  | Message | [fetch_reply()](#discordinteraction-fetch-reply)                   |
+  | Variant | [reply()](#discordinteraction-reply)                               |
+  | Variant | [edit_reply()](#discordinteraction-edit-reply)                     |
+  | Variant | [delete_reply()](#discordinteraction-delete-reply)                 |
+  | Variant | [defer_reply()](#discordinteraction-defer-reply)                   |
+  | Variant | [update()](#discordinteraction-update)                             |
+  | Variant | [defer_update()](#discordinteraction-defer-update)                 |
+  | Variant | [follow_up()](#discordinteraction-follow-up)                       |
+  | Variant | [edit_follow_up()](#discordinteraction-edit-follow-up)             |
+
+## Method Descriptions
+* ### <a name="discordinteraction-is-message-component"></a>is_message_component() -> bool
+    Indicates whether this interaction is a message component.
+
+* ### <a name="discordinteraction-is-button"></a>is_button() -> bool
+    Indicates whether this interaction is a button interaction.
+
+* ### <a name="discordinteraction-is-select-menu"></a>is_select_menu() -> bool
+    Indicates whether this interaction is a select menu interaction.
+
+* ### <a name="discordinteraction-in-guild"></a>in_guild() -> bool
+    Indicates whether this interaction is received from a guild.
+
+* ### <a name="discordinteraction-fetch-reply"></a>fetch_reply() -> Message:
+    Fetches the initial reply to this interaction.
+
+* ### <a name="discordinteraction-reply"></a>reply(options: Dictionary) -> Variant:
+    Creates a reply to this interaction.
+    | Type       | Parameter | Description                   |
+    | ---------- | --------- | ----------------------------- |
+    | Dictionary | options   | The options for the new reply |
+
+    > Note: Here the options means the message options. Like embeds, components, content, files, etc.
+    The two new keys are fetch_reply and ephemeral.
+
+    > Note: If fetch_reply is true, the function will return a coroutine of Message otherwise the function will return true.
+    
+    options: Dictionary
+    ```GDScript
+    {
+        fetch_reply: bool, whether to return the new reply or not,
+        ephemeral: bool, whether the reply should be ephemeral or not,
+        files: Array, the files to attach to the new reply,
+        embeds: Array, the embeds to attach to the new reply,
+        content: String, the content of the new reply,
+        components: Array, the components to attach to the new reply
+    }
+    ```
+* ### <a name="discordinteraction-edit-reply"></a>edit_reply(options: Dictionary) -> Variant:
+    Edits the initial reply to this interaction.
+
+    > Note: options is same as `DiscordInteraction.reply` options.
+
+* ### <a name="discordinteraction-delete-reply"></a>delete_reply() -> void:
+    Deletes the initial reply to this interaction.
+
+* ### <a name="discordinteraction-defer-reply"></a>defer_reply(options: Dictionary) -> Variant:
+    Defers the reply to this interaction.
+    > Note: options is same as `DiscordInteraction.reply` options.
+
+    ### Examples
+    Defer to send an ephemeral reply later
+    ```GDScript
+    yield(interaction.defer_reply({"ephemeral": true}), "completed")
+    ```
+
+* ### <a name="discordinteraction-update"></a>update(options: Dictionary) -> Variant:
+    Updates the original message of the component on which the interaction was received on.
+    > Note: options is same as `DiscordInteraction.reply` options.
+
+    ### Examples
+    Remove the components from the message
+    ```GDScript
+    yield(interaction.update({
+        "components": [],
+        "content": "Components are removed"
+    }), "completed")
+    ``` 
+
+* ### <a name="discordinteraction-follow-up"></a>follow_up(options: Dictionary) -> Variant:
+    Send a follow-up message to this interaction.
+    > Note: options is same as `DiscordInteraction.reply` options.
+
+* ### <a name="discordinteraction-edit-follow-up"></a>edit_follow_up(message: Message, options: Dictionary) -> Variant:
+    Edits a follow-up message to this interaction.
+    > Note: options is same as `DiscordInteraction.reply` options.
+
+    | Type    | Parameter | Description                        |
+    | ------- | --------- | ---------------------------------- |
+    | Message | message   | The sent follow up message to edit |
+
+<br>
+<br>
+<br>
+<br>
+
+> # Class: MessageActionRow
+##### Inherits: None
+```
+Represents an action row containing message components.
+```
+## Description
+  Provides methods for adding and removing message compoenents from an action row.
+
+
+## Properties
+  | Type  | Name       | Defaults | Description                       |
+  | ----- | ---------- | -------- | --------------------------------- |
+  | Array | components | []       | The components in this action row |
+
+## Methods
+| Returns          | Definition                                                                                                       |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| MessageActionRow | [slice_components(index: int, delete_count: int, replace_components?: Array)](#messageactionrow-slice-component) |
+| void             | [print())](#messageactionrow-print)                                                                              |
+
+
+## Method Descriptions
+* ### <a name="messageactionrow-add-component"></a>add_component(component: Variant) -> MessageActionRow:
+    Adds a component to the action row.
+    > Note: The `MessageActionRow` can have a maximum of 5 components.
+    > Note: The `MessageActionRow` cannot contain another `MessageActionRow`.
+
+    #### Examples
+    Create and send a MessageButton
+    ```GDScript
+    var button = MessageButton.new().set_style(MessageButton.STYLES.DEFAULT).set_label("A")
+    button.set_custom_id("primary_custom")
+
+    var row = MessageActionRow.new().add_component(button)
+
+    yield(bot.send(message, {
+        "components": [row]
+    }))
+    ```
+* ### <a name="messageactionrow-slice-components"></a>slice_components(index: int, delete_count: int, replace_components?: Array) -> MessageActionRow:
+    Removes, replaces, and inserts components in the action row.
+
+* ### <a name="messageactionrow-print"></a>print() -> void
+    Prints the MessageActionRow
+    > Note: Use this instead of `print(MessageActionRow)`
+
+
+<br>
+<br>
+<br>
+<br>
+
+
+> # Class: MessageButton
+##### Inherits: None
+```
+Represents a button message component.
+```
+## Description
+  Provides methods for customising a message button.
+
+
+## Enums
+  * ### STYLES
+    ```GDScript
+    {
+        DEFAULT,
+        PRIMARY,
+        SECONDARY,
+        SUCCESS,
+        DANGER,
+        LINK
+    }
+    ```
+
+## Properties
+  | Type   | Name      | Defaults | Description                              |
+  | ------ | --------- | -------- | ---------------------------------------- |
+  | String | label     | ""       | The label of the button                  |
+  | String | custom_id | ""       | The label of the button                  |
+  | String | url       | ""       | The url of the button (LINK button only) |
+  | bool   | disabled  | false    | Whether the button is disabled or not    |
+
+## Methods
+| Returns       | Definition                                                              |
+| ------------- | ----------------------------------------------------------------------- |
+| MessageButton | [set_style(style_type: MessageButton.STYLES)](#messagebutton-set-style) |
+| String        | [get_style()](#messagebutton-get-style)                                 |
+| MessageButton | [set_label(new_label: String)](#messagebutton-set-label)                |
+| String        | [get_label()](#messagebutton-get-label)                                 |
+| MessageButton | [set_custom_id(new_custom_id: String)](#messagebutton-set-custom-id)    |
+| String        | [get_custom_id()](#messagebutton-get-custom-id)                         |
+| MessageButton | [set_url(new_url: String)](#messagebutton-set-url)                      |
+| String        | [get_url()](#messagebutton-get-url)                                     |
+| MessageButton | [set_disabled(new_value: bool)](#messagebutton-set-disabled)            |
+| bool          | [get_disabled()](#messagebutton-get-disabled)                           |
+
+## Method Descriptions
+* ### <a name="messagebutton-set-style"></a>set_style(style_type: MessageButton.STYLES) -> MessageButton:
+    Sets the style of the button.
+
+    #### Examples
+    Set the button style to LINK
+    ```GDScript
+    var button = MessageButton.new().set_style(MessageButton.STYLES.LINK)
+    ```
+* ### <a name="messagebutton-get-style"></a>get_style() -> String:
+    Gets the style of the button.
+
+* ### <a name="messagebutton-set-label"></a>set_label(new_label: String) -> MessageButton:
+    Sets the label of the button.
+
+    #### Examples
+    Set the button label to "Click Me"
+    ```GDScript
+    var button = MessageButton.new().set_label("Click Me")
+    ```
+* ### <a name="messagebutton-get-label"></a>get_label() -> String:
+    Gets the label of the button.
+
+* ### <a name="messagebutton-set-custom-id"></a>set_custom_id(new_custom_id: String) -> MessageButton:
+    Sets the custom_id of the button.
+
+    #### Examples
+    Set the button custom_id to "primary_button"
+    ```GDScript
+    var button = MessageButton.new().set_custom_id("primary_button")
+    ```
+* ### <a name="messagebutton-get-custom-id"></a>get_custom_id() -> String:
+    Gets the custom_id of the button.
+
+* ### <a name="messagebutton-set-url"></a>set_url(new_url: String) -> MessageButton:
+    Sets the url of the button.
+
+* ### <a name="messagebutton-get-url"></a>get_url() -> String:
+    Gets the url of the button.
+
+* ### <a name="messagebutton-set-disabled"></a>set_disabled(new_value: bool) -> MessageButton:
+    Sets the disabled state of the button.
+
+* ### <a name="messagebutton-get-disabled"></a>get_disabled() -> bool:
+    Gets whether the button is disabled or not.
 
 #### [Goto Top](#class-discordbot)
