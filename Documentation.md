@@ -511,6 +511,26 @@ Represents a user on Discord.
     var texture = Helpers.to_image_texture(image)
     ```
 
+    Gets the user's avatar as a GIF automatically
+    ```GDScript
+    # Gets the GIF bytes if the user has an animated avatar
+    var bytes = yield(user.get_display_avatar({
+        "dynamic": true
+    }), "completed")
+
+    # Reply with the user's avatar as a GIF
+    bot.reply(message, {
+        "content": "Your avatar is "
+        "files": [
+            {
+                "name": "avatar.gif",
+                "media_type":  "image/gif",
+                "data": bytes
+            }
+        ]
+    })
+    ```
+
 * ### <a name="user-get-default-avatar"></a>get_default_avatar() -> PoolByteArray
     Gets the raw bytes of the user's default avatar icon
     > Note: To get the avatar as an Image or ImageTexture use Helpers.to_png_image() and Helpers.to_image_texture()
@@ -1014,21 +1034,22 @@ Represents an interaction.
   | Dictionary | data           | {}       | descriptions                                                      |
 
 ## Methods
-  | Returns | Definition                                                         |
-  | ------- | ------------------------------------------------------------------ |
-  | bool    | [is_message_component()](#discordinteraction-is-message-component) |
-  | bool    | [is_button()](#discordinteraction-is-button)                       |
-  | bool    | [is_select_menu()](#discordinteraction-is-select-menu)             |
-  | bool    | [in_guild()](#discordinteraction-in-guild)                         |
-  | Message | [fetch_reply()](#discordinteraction-fetch-reply)                   |
-  | Variant | [reply()](#discordinteraction-reply)                               |
-  | Variant | [edit_reply()](#discordinteraction-edit-reply)                     |
-  | Variant | [delete_reply()](#discordinteraction-delete-reply)                 |
-  | Variant | [defer_reply()](#discordinteraction-defer-reply)                   |
-  | Variant | [update()](#discordinteraction-update)                             |
-  | Variant | [defer_update()](#discordinteraction-defer-update)                 |
-  | Variant | [follow_up()](#discordinteraction-follow-up)                       |
-  | Variant | [edit_follow_up()](#discordinteraction-edit-follow-up)             |
+  | Returns | Definition                                                                                  |
+  | ------- | ------------------------------------------------------------------------------------------- |
+  | bool    | [is_message_component()](#discordinteraction-is-message-component)                          |
+  | bool    | [is_button()](#discordinteraction-is-button)                                                |
+  | bool    | [is_select_menu()](#discordinteraction-is-select-menu)                                      |
+  | bool    | [in_guild()](#discordinteraction-in-guild)                                                  |
+  | Message | [fetch_reply()](#discordinteraction-fetch-reply)                                            |
+  | Variant | [reply(options: Dictionary)](#discordinteraction-reply)                                     |
+  | Variant | [edit_reply(options: Dictionary)](#discordinteraction-edit-reply)                           |
+  | Variant | [delete_reply()](#discordinteraction-delete-reply)                                          |
+  | Variant | [defer_reply(options: Dictionary)](#discordinteraction-defer-reply)                         |
+  | Variant | [update(options: Dictionary)](#discordinteraction-update)                                   |
+  | Variant | [defer_update(options: Dictionary)](#discordinteraction-defer-update)                       |
+  | Variant | [follow_up(options: Dictionary)](#discordinteraction-follow-up)                             |
+  | Variant | [edit_follow_up(message: Message, options: Dictionary)](#discordinteraction-edit-follow-up) |
+  | Variant | [delete_follow_up(message: Message)](#discordinteraction-delete-follow-up)                  |
 
 ## Method Descriptions
 * ### <a name="discordinteraction-is-message-component"></a>is_message_component() -> bool
@@ -1110,6 +1131,28 @@ Represents an interaction.
     | Type    | Parameter | Description                        |
     | ------- | --------- | ---------------------------------- |
     | Message | message   | The sent follow up message to edit |
+
+* ### <a name="discordinteraction-delete-follow-up"></a>delete_follow_up(message: Message) -> Variant:
+    Deletes a follow-up message to this interaction.
+
+    | Type    | Parameter | Description                          |
+    | ------- | --------- | ------------------------------------ |
+    | Message | message   | The sent follow up message to delete |
+
+    #### Examples
+    Delete a sent follow up
+    ```GDScript
+    # inside interaction_create signal
+
+    # Send a follow up
+    var msg = yield(interaction.follow_up({"content": "This will be deleted soon"}), "completed")
+
+    # Wait 5s
+    yield(get_tree().create_timer(5), "timeout")
+
+    # Delete the follow up
+    interaction.delete_follow_up(msg)
+    ```
 
 <br>
 <br>
