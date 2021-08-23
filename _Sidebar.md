@@ -12,4 +12,4 @@
 * #### [DiscordInteraction](./Documentation/#class-discordinteraction)
 * #### [MessageActionRow](./Documentation/#class-messageactionrow)
 * #### [MessageButton](./Documentation/#class-messagebutton)
-### [Example](https://github.com/3ddelano/discord_gd_examples)
+### [Examples](https://github.com/3ddelano/discord_gd_examples)
