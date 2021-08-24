@@ -78,6 +78,7 @@ The main Node which interacts with the Discord API.
 * ### <a name="discordbot-login"></a>login() -> void
     Connects the bot to the Discord websocket gateway.
     > Note: If you want to set `DiscordBot.INTENTS` to a custom value, set it before calling `DiscordBot.login()`
+
     > Note: The bot's `DiscordBot.TOKEN` must be set prior to calling `DiscordBot.login()`
     
 
@@ -486,6 +487,7 @@ Represents a user on Discord.
 * ### <a name="user-get-display-avatar"></a>get_display_avatar(options?: Dictionary) -> PoolByteArray
     Gets the raw bytes of the user's avatar icon
     > Note: To get the avatar as an Image or ImageTexture use Helpers.to_png_image() and Helpers.to_image_texture()
+
     > Note: If the user has no avatar set, the default avatar will be returned
 
     options: Dictionary 
@@ -1176,6 +1178,7 @@ Represents an action row containing message components.
 ## Methods
 | Returns          | Definition                                                                                                       |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| MessageActionRow | [add_component(component: Variant))](#messageactionrow-add-component)                                                                              |
 | MessageActionRow | [slice_components(index: int, delete_count: int, replace_components?: Array)](#messageactionrow-slice-component) |
 | void             | [print())](#messageactionrow-print)                                                                              |
 
@@ -1184,6 +1187,7 @@ Represents an action row containing message components.
 * ### <a name="messageactionrow-add-component"></a>add_component(component: Variant) -> MessageActionRow:
     Adds a component to the action row.
     > Note: The `MessageActionRow` can have a maximum of 5 components.
+
     > Note: The `MessageActionRow` cannot contain another `MessageActionRow`.
 
     #### Examples
