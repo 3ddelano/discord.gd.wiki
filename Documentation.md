@@ -1030,7 +1030,7 @@ Represents an interaction.
   | String     | guild_id       | ""       | The id of the guild this interaction was sent in                  |
   | String     | id             | ""       | The interaction's id                                              |
   | Dictionary | member         | {}       | If this interaction was sent in a guild, the member which sent it |
-  | Message    | message        | {}       | The latest message, if it was fetched.                            |
+  | Message    | message        | {}       | For components, the message they were attached to                 |
   | String     | token          | ""       | The interaction's token                                           |
   | String     | type           | ""       | The interaction's type                                            |
   | Dictionary | data           | {}       | descriptions                                                      |
