@@ -1,3 +1,6 @@
+**Version: 1.1.3**
+> For documenation of previous versions [Click here](https://github.com/3ddelano/discord.gd/wiki/Documentation/_history)
+
 > # Classes
 * ### [DiscordBot](#class-discordbot)
 * ### [Message](#class-message)
@@ -40,14 +43,15 @@ The main Node which interacts with the Discord API.
   | Returns       | Definition                                                                               |
   | ------------- | ---------------------------------------------------------------------------------------- |
   | void          | [login()](#discordbot-login)                                                             |
-  | Message       | [send(message: Message, content, options?: Dictionary)](#discordbot-send)                |
+  | Message       | [send(message_or_channelid: Variant, content, options?: Dictionary)](#discordbot-send)   |
   | Message       | [edit(message: Message, content, options?: Dictionary)](#discordbot-edit)                |
   | Variant       | [delete(message: Message)](#discordbot-delete)                                           |
   | Message       | [reply(message: Message, content, options?: Dictionary)](#discordbot-reply)              |
   | Dictionary    | [start_thread(message: Message, name: String, duration?: int)](#discordbot-start-thread) |
   | PoolByteArray | [get_guild_icon(guild_id: String, size?: int)](#discordbot-get-guild-icon)               |
   | void          | [set_presence(options: Dictionary)](#discordbot-set-presence)                            |
-
+  | Permissions   | [permissions_in(channel_id: String)](#discordbot-permissions-in)                         |
+  | Permissions   | [permissions_for(user_id: String, channel_id: String)](#discordbot-permissions-for)      |
 ## Signals
   * bot_ready(bot: DiscordBot)
     <br>Emitted when the bot is logged in to Discord.
@@ -82,14 +86,14 @@ The main Node which interacts with the Discord API.
     > Note: The bot's `DiscordBot.TOKEN` must be set prior to calling `DiscordBot.login()`
     
 
-* ### <a name="discordbot-send"></a>send(message: Message, content, options?: Dictionary) -> Message:
-    Sends a message to the channel with the same id as message.channel_id
+* ### <a name="discordbot-send"></a>send(message_or_channelid: Variant, content, options?: Dictionary) -> Message:
+    Sends a message to a channel
     
-    | Type                     | Parameter | Description                                                                                                      |
-    | ------------------------ | --------- | ---------------------------------------------------------------------------------------------------------------- |
-    | Message                  | message   | The message from which to extract the channel_id                                                                 |
-    | String     \| Dictionary | content   | If a String is passed then it is the message content, if a Dictionary is passed then it is the message additions |
-    | Dictionary               | options   | Optional message additions                                                                                       |
+    | Type                     | Parameter            | Description                                                                                                      |
+    | ------------------------ | -------------------- | ---------------------------------------------------------------------------------------------------------------- |
+    | Variant                  | message_or_channelid | Either the channelid or the message from which to extract the channel_id                                         |
+    | String     \| Dictionary | content              | If a String is passed then it is the message content, if a Dictionary is passed then it is the message additions |
+    | Dictionary               | options              | Optional message additions                                                                                       |
 
     options: Dictionary
     ```GDScript
@@ -122,6 +126,8 @@ The main Node which interacts with the Discord API.
         message to that same channel
         """
         bot.send(message, 'hello')
+        # or
+        # bot.send("453816730284851201", "hello")
     ```
     
     Send only an embed 
@@ -342,6 +348,22 @@ The main Node which interacts with the Discord API.
         }
     })
     ```
+* ### <a name="discordbot-permissions-in"></a>permissions_in(channel_id: String) -> Permissions:
+    Returns the permissions the bot has in a specific channel after applying channel overwrites
+
+    #### Examples
+    Check if the bot has the SEND_MESSAGES pemissions before sending a message
+    ```GDScript
+    var perms = bot.permissions_in(message.channel_id)
+    if not perms.has("SEND_MESSAGES"):
+        return
+    
+    bot.send(message, "I can send messages :)")
+    ```
+* ### <a name="discordbot-permissions-for"></a>permissions_for(user_id: String, channel_id: String) -> Permissions:
+    Returns the permissions for a specific user in a specific channel after applying channel overwrites
+
+    > Note: This currently only works for the Bot, since loading the guild users requires the GUILD_MEMBERS priviledged intent.
 
 <br>
 <br>
@@ -1178,7 +1200,7 @@ Represents an action row containing message components.
 ## Methods
 | Returns          | Definition                                                                                                       |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------- |
-| MessageActionRow | [add_component(component: Variant))](#messageactionrow-add-component)                                                                              |
+| MessageActionRow | [add_component(component: Variant))](#messageactionrow-add-component)                                            |
 | MessageActionRow | [slice_components(index: int, delete_count: int, replace_components?: Array)](#messageactionrow-slice-component) |
 | void             | [print())](#messageactionrow-print)                                                                              |
 
