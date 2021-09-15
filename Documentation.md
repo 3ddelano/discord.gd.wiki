@@ -1221,6 +1221,7 @@ Represents an action row containing message components.
     var row = MessageActionRow.new().add_component(button)
 
     yield(bot.send(message, {
+        "content": "Here is a button",
         "components": [row]
     }), "completed")
     ```
