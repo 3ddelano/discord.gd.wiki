@@ -1222,7 +1222,7 @@ Represents an action row containing message components.
 
     yield(bot.send(message, {
         "components": [row]
-    }))
+    }), "completed")
     ```
 * ### <a name="messageactionrow-slice-components"></a>slice_components(index: int, delete_count: int, replace_components?: Array) -> MessageActionRow:
     Removes, replaces, and inserts components in the action row.
