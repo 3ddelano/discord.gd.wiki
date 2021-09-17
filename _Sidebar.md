@@ -13,3 +13,4 @@
 * #### [MessageActionRow](./Documentation/#class-messageactionrow)
 * #### [MessageButton](./Documentation/#class-messagebutton)
 ### [Examples](https://github.com/3ddelano/discord_gd_examples)
+### [Common Erorrs](./Common-Errors)
