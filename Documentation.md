@@ -1,4 +1,4 @@
-**Version: 1.1.3**
+**Version: 1.1.4**
 > For documenation of previous versions [Click here](https://github.com/3ddelano/discord.gd/wiki/Documentation/_history)
 
 > # Classes
@@ -40,18 +40,21 @@ The main Node which interacts with the Discord API.
   
 
 ## Methods
-  | Returns       | Definition                                                                               |
-  | ------------- | ---------------------------------------------------------------------------------------- |
-  | void          | [login()](#discordbot-login)                                                             |
-  | Message       | [send(message_or_channelid: Variant, content, options?: Dictionary)](#discordbot-send)   |
-  | Message       | [edit(message: Message, content, options?: Dictionary)](#discordbot-edit)                |
-  | Variant       | [delete(message: Message)](#discordbot-delete)                                           |
-  | Message       | [reply(message: Message, content, options?: Dictionary)](#discordbot-reply)              |
-  | Dictionary    | [start_thread(message: Message, name: String, duration?: int)](#discordbot-start-thread) |
-  | PoolByteArray | [get_guild_icon(guild_id: String, size?: int)](#discordbot-get-guild-icon)               |
-  | void          | [set_presence(options: Dictionary)](#discordbot-set-presence)                            |
-  | Permissions   | [permissions_in(channel_id: String)](#discordbot-permissions-in)                         |
-  | Permissions   | [permissions_for(user_id: String, channel_id: String)](#discordbot-permissions-for)      |
+  | Returns       | Definition                                                                                                 |
+  | ------------- | ---------------------------------------------------------------------------------------------------------- |
+  | void          | [login()](#discordbot-login)                                                                               |
+  | Message       | [send(message_or_channelid: Variant, content, options?: Dictionary)](#discordbot-send)                     |
+  | Message       | [edit(message: Message, content, options?: Dictionary)](#discordbot-edit)                                  |
+  | Variant       | [delete(message: Message)](#discordbot-delete)                                                             |
+  | Message       | [reply(message: Message, content, options?: Dictionary)](#discordbot-reply)                                |
+  | Dictionary    | [start_thread(message: Message, name: String, duration?: int)](#discordbot-start-thread)                   |
+  | PoolByteArray | [get_guild_icon(guild_id: String, size?: int)](#discordbot-get-guild-icon)                                 |
+  | void          | [set_presence(options: Dictionary)](#discordbot-set-presence)                                              |
+  | Permissions   | [permissions_in(channel_id: String)](#discordbot-permissions-in)                                           |
+  | Permissions   | [permissions_for(user_id: String, channel_id: String)](#discordbot-permissions-for)                        |
+  | Dictionary    | [get_guild_member(guild_id: String, member_id: String)](#discordbot-get-guild-member)                      |
+  | int           | [add_member_role(guild_id: String, member_id: String, role_id: String)](#discordbot-add-member-role)       |
+  | int           | [remove_member_role(guild_id: String, member_id: String, role_id: String)](#discordbot-remove-member-role) |
 ## Signals
   * bot_ready(bot: DiscordBot)
     <br>Emitted when the bot is logged in to Discord.
@@ -360,10 +363,51 @@ The main Node which interacts with the Discord API.
     
     bot.send(message, "I can send messages :)")
     ```
+
 * ### <a name="discordbot-permissions-for"></a>permissions_for(user_id: String, channel_id: String) -> Permissions:
     Returns the permissions for a specific user in a specific channel after applying channel overwrites
 
     > Note: This currently only works for the Bot, since loading the guild users requires the GUILD_MEMBERS priviledged intent.
+
+* ### <a name="discordbot-get-guild-member"></a>get_guild_member(guild_id: String, member_id: String) -> Dictionary:
+    Fetches a specific guild member data
+
+    #### Examples
+    Get the guild member data of the user who sent the message
+    ```GDScript
+    var member_id = message.author.id
+    var member = yield(bot.get_guild_member(message.guild_id, member_id), "completed")
+    print(member)
+    ```
+
+* ### <a name="discordbot-add-member-role"></a>add_member_role(guild_id: String, member_id: String, role_id: String) -> int:
+    Adds the role to the member
+
+    > Note: This requires the `MANAGE_ROLES` permission
+
+    > Note: It returns the HTTP response code (204 is success)
+    
+    #### Examples
+    Add the role with id `374446838406709259` to the user who sent the message
+    ```GDScript
+    var member_id = message.author.id
+    var res = yield(bot.add_member_role(message.guild_id, member_id, "374446838406709259"), "completed")
+    print(res) # Prints the HTTP response code (204 is success)
+    ```
+
+* ### <a name="discordbot-remove-member-role"></a>remove_member_role(guild_id: String, member_id: String, role_id: String) -> int:
+    Removes the role from the member
+    > Note: This requires the `MANAGE_ROLES` permission
+
+    > Note: It returns the HTTP response code (204 is success)
+
+    #### Examples
+    Remove the role with id `374446838406709259` from the user who sent the message
+    ```GDScript
+    var member_id = message.author.id
+    var res = yield(bot.remove_member_role(message.guild_id, member_id, "374446838406709259"), "completed")
+    print(res) # Prints the HTTP response code (204 is success)
+    ```
 
 <br>
 <br>
@@ -1221,9 +1265,8 @@ Represents an action row containing message components.
     var row = MessageActionRow.new().add_component(button)
 
     yield(bot.send(message, {
-        "content": "Here is a button",
         "components": [row]
-    }), "completed")
+    }))
     ```
 * ### <a name="messageactionrow-slice-components"></a>slice_components(index: int, delete_count: int, replace_components?: Array) -> MessageActionRow:
     Removes, replaces, and inserts components in the action row.
