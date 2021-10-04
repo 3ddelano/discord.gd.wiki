@@ -1,4 +1,4 @@
-**Version: 1.1.4**
+**Version: 1.1.5**
 > For documenation of previous versions [Click here](https://github.com/3ddelano/discord.gd/wiki/Documentation/_history)
 
 > # Classes
@@ -28,15 +28,15 @@ The main Node which interacts with the Discord API.
   A Node with the ability to communicate with the Discord websockets and REST API. Uses HTTPRequest internally. Uses signals to communicate websocket events from Discord to Godot.
 
 ## Properties
-  | Type       | Name        | Defaults | Description                                                                               |
-  | ---------- | ----------- | -------- | ----------------------------------------------------------------------------------------- |
-  | String     | TOKEN       | ""       | The token of the Discord Bot from Discord Developers                                      |
-  | bool       | VERBOSE     | false    | If true, prints additional debug messages                                                 |
-  | int        | INTENTS     | 513      | [See Gateway Intents](https://discord.com/developers/docs/topics/gateway#gateway-intents) |
-  | User       | user        | null     | The bot's user account                                                                    |
-  | Dictionary | application | {}       | Partial bot's application                                                                 |
-  | Dictionary | guilds      | {}       | Guilds the bot is in mapped by their ids                                                  |
-  | Dictionary | channels    | {}       | Text channels and DM channels the bot can access mapped by their ids                      |
+  | Type       | Name        | Defaults | Description                                                                           |
+  | ---------- | ----------- | -------- | ------------------------------------------------------------------------------------- |
+  | String     | TOKEN       | ""       | The token of the Discord Bot from Discord Developers                                  |
+  | bool       | VERBOSE     | false    | If true, prints additional debug messages                                             |
+  | int        | INTENTS     | 513      | [Gateway Intents](https://discord.com/developers/docs/topics/gateway#gateway-intents) |
+  | User       | user        | null     | The bot's user account                                                                |
+  | Dictionary | application | {}       | Partial bot's application                                                             |
+  | Dictionary | guilds      | {}       | Guilds the bot is in mapped by their ids                                              |
+  | Dictionary | channels    | {}       | Text channels and DM channels the bot can access mapped by their ids                  |
   
 
 ## Methods
@@ -55,6 +55,9 @@ The main Node which interacts with the Discord API.
   | Dictionary    | [get_guild_member(guild_id: String, member_id: String)](#discordbot-get-guild-member)                      |
   | int           | [add_member_role(guild_id: String, member_id: String, role_id: String)](#discordbot-add-member-role)       |
   | int           | [remove_member_role(guild_id: String, member_id: String, role_id: String)](#discordbot-remove-member-role) |
+  | Array         | [get_guild_emojis(guild_id: String)](#discordbot-get-guild-emojis)                                         |
+  | Dictionary    | [create_dm_channel(recipient_id: String)](#discordbot-create-dm-channel)                                   |
+
 ## Signals
   * bot_ready(bot: DiscordBot)
     <br>Emitted when the bot is logged in to Discord.
@@ -104,7 +107,7 @@ The main Node which interacts with the Discord API.
         embeds?: Array of Embed,
         files?: Array of Dictionary(File)
         tts?: bool,
-        allowed_mentions?: Dictionary (See https://discord.com/developers/docs/resources/channel#allowed-mentions-object)
+        allowed_mentions?: Dictionary (https://discord.com/developers/docs/resources/channel#allowed-mentions-object)
     }
     ```
 
@@ -323,10 +326,10 @@ The main Node which interacts with the Discord API.
 
     ```GDScript
     options {
-        status: String, status of the presence (See https://discord.com/developers/docs/topics/gateway#update-presence-status-types),
+        status: String, status of the presence (https://discord.com/developers/docs/topics/gateway#update-presence-status-types),
         afk: bool, whether or not the client is afk,
 
-        activity: { (See https://discord.com/developers/docs/topics/gateway#activity-object)
+        activity: { (https://discord.com/developers/docs/topics/gateway#activity-object)
             type: String, type of the presence,
             name: String, name of the presence,
             url: String, url of the presence,
@@ -407,6 +410,26 @@ The main Node which interacts with the Discord API.
     var member_id = message.author.id
     var res = yield(bot.remove_member_role(message.guild_id, member_id, "374446838406709259"), "completed")
     print(res) # Prints the HTTP response code (204 is success)
+    ```
+
+* ### <a name="discordbot-get-guild-emojis"></a>get_guild_emojis(guild_id: String) -> Array:
+    Returns an array of all the custom emojis of the guild
+
+    #### Examples
+    Get the custom emojis of the guild in which the message was sent
+    ```GDScript
+    var emojis = yield(bot.get_guild_emojis(message.guild_id), "completed")
+    print(emojis)
+    ```
+
+* ### <a name="discordbot-create-dm-channel"></a>create_dm_channel(recipient_id: String) -> Dictionary:
+    Returns the channel object of the DM channel between the bot and the recipient
+
+    #### Examples
+    Send the user with id "32123387577696256" a DM
+    ```GDScript
+    var dm_channel = yield(bot.create_dm_channel("321233875776962560"), "completed")
+    bot.send(dm_channel.id, "Hey this is a dm")
     ```
 
 <br>
@@ -1305,12 +1328,13 @@ Represents a button message component.
     ```
 
 ## Properties
-  | Type   | Name      | Defaults | Description                              |
-  | ------ | --------- | -------- | ---------------------------------------- |
-  | String | label     | ""       | The label of the button                  |
-  | String | custom_id | ""       | The label of the button                  |
-  | String | url       | ""       | The url of the button (LINK button only) |
-  | bool   | disabled  | false    | Whether the button is disabled or not    |
+  | Type       | Name      | Defaults | Description                              |
+  | ---------- | --------- | -------- | ---------------------------------------- |
+  | String     | label     | ""       | The label of the button                  |
+  | String     | custom_id | ""       | The label of the button                  |
+  | String     | url       | ""       | The url of the button (LINK button only) |
+  | bool       | disabled  | false    | Whether the button is disabled or not    |
+  | Dictionary | emoji     | {}       | The emoji of the button                  |
 
 ## Methods
 | Returns       | Definition                                                              |
@@ -1325,6 +1349,8 @@ Represents a button message component.
 | String        | [get_url()](#messagebutton-get-url)                                     |
 | MessageButton | [set_disabled(new_value: bool)](#messagebutton-set-disabled)            |
 | bool          | [get_disabled()](#messagebutton-get-disabled)                           |
+| MessageButton | [set_emoji(new_emoji: Dictionary)](#messagebutton-set-emoji)            |
+| Dictionary    | [get_emoji()](#messagebutton-get-emoji)                                 |
 
 ## Method Descriptions
 * ### <a name="messagebutton-set-style"></a>set_style(style_type: MessageButton.STYLES) -> MessageButton:
@@ -1371,5 +1397,55 @@ Represents a button message component.
 
 * ### <a name="messagebutton-get-disabled"></a>get_disabled() -> bool:
     Gets whether the button is disabled or not.
+
+* ### <a name="messagebutton-set-emoji"></a>set_emoji(new_emoji: Dictionary) -> MessageButton:
+    Sets the emoji of the button.
+    
+    new_emoji: Dictionary ( See [Discord Emoji Structure](https://discord.com/developers/docs/resources/emoji#emoji-object-emoji-structure))
+    ```GDScript
+    {
+        id: Id of the custom emoji,
+        name?: Name of the custom emoji
+    }
+    ```
+    > Note: This works only for Custom Emojis. The default ASCII emojis will not work.
+    
+    > #### Workaround for button emojis
+    > If you want to use the default ASCII emojis as an emoji for the button.
+    > <br>Step 1. Add the emoji you want as a custom emoji on any server
+    > <br>Step 2. Get the emoji id of the custom emoji (This can be done in many ways)
+    > <br>Step 3. Use this id in the id field of the `MessageButton.set_emoji()` (See examples below)  
+
+    #### Examples
+    Send a green checkmark emoji button
+    ```GDScript
+    var checkmark_button = MessageButton.new()
+    checkmark_button.set_style(MessageButton.STYLES.SECONDARY)
+    checkmark_button.set_custom_id("abcde")
+    checkmark_button.set_emoji({"id": "556051807504433152"}) # This id is a custom emoji id on the 3ddelano Cafe server
+
+    var row = MessageActionRow.new().add_component(checkmark_button)
+    bot.send(message.channel_id, {
+        "content": "This is a emoji button",
+        "components": [row]
+    })
+    ```
+
+    Send an animated parrot emoji button
+    ```GDScript
+    var parrot_button = MessageButton.new()
+    parrot_button.set_style(MessageButton.STYLES.SECONDARY)
+    parrot_button.set_custom_id("abcdefgh")
+    parrot_button.set_emoji({"id": "565171769187500032"}) # This id is a custom animated emoji id on the 3ddelano Cafe server
+
+    var row = MessageActionRow.new().add_component(parrot_button)
+    bot.send(message.channel_id, {
+        "content": "This is an animated emoji button",
+        "components": [row]
+    })
+    ```
+
+* ### <a name="messagebutton-get-emoji"></a>get_emoji() -> Dictionary:
+    Get the emoji of the button if it has one.
 
 #### [Goto Top](#class-discordbot)
