@@ -1,4 +1,4 @@
-**Version: 1.1.5**
+**Version: 1.1.7**
 > For documenation of previous versions [Click here](https://github.com/3ddelano/discord.gd/wiki/Documentation/_history)
 
 > # Classes
@@ -42,23 +42,28 @@ The main Node which interacts with the Discord API.
 ## Methods
   | Returns       | Definition                                                                                                 |
   | ------------- | ---------------------------------------------------------------------------------------------------------- |
-  | void          | [login()](#discordbot-login)                                                                               |
-  | Message       | [send(message_or_channelid: Variant, content, options?: Dictionary)](#discordbot-send)                     |
-  | Message       | [edit(message: Message, content, options?: Dictionary)](#discordbot-edit)                                  |
-  | Variant       | [delete(message: Message)](#discordbot-delete)                                                             |
-  | Message       | [reply(message: Message, content, options?: Dictionary)](#discordbot-reply)                                |
-  | Dictionary    | [start_thread(message: Message, name: String, duration?: int)](#discordbot-start-thread)                   |
-  | PoolByteArray | [get_guild_icon(guild_id: String, size?: int)](#discordbot-get-guild-icon)                                 |
-  | void          | [set_presence(options: Dictionary)](#discordbot-set-presence)                                              |
-  | Permissions   | [permissions_in(channel_id: String)](#discordbot-permissions-in)                                           |
-  | Permissions   | [permissions_for(user_id: String, channel_id: String)](#discordbot-permissions-for)                        |
-  | Dictionary    | [get_guild_member(guild_id: String, member_id: String)](#discordbot-get-guild-member)                      |
   | int           | [add_member_role(guild_id: String, member_id: String, role_id: String)](#discordbot-add-member-role)       |
-  | int           | [remove_member_role(guild_id: String, member_id: String, role_id: String)](#discordbot-remove-member-role) |
-  | Array         | [get_guild_emojis(guild_id: String)](#discordbot-get-guild-emojis)                                         |
   | Dictionary    | [create_dm_channel(recipient_id: String)](#discordbot-create-dm-channel)                                   |
+  | int           | [create_reaction(message, custom_emoji: String)](#discordbot-create-reaction)                              |
+  | Variant       | [delete(message: Message)](#discordbot-delete)                                                             |
+  | int           | [delete_reaction(message, custom_emoji: String, userid?: String)](#discordbot-delete-reaction)             |
+  | int           | [delete_reactions(message, custom_emoji: String)](#discordbot-delete-reactions)                            |
+  | Message       | [edit(message: Message, content, options?: Dictionary)](#discordbot-edit)                                  |
+  | Array         | [get_guild_emojis(guild_id: String)](#discordbot-get-guild-emojis)                                         |
+  | PoolByteArray | [get_guild_icon(guild_id: String, size?: int)](#discordbot-get-guild-icon)                                 |
+  | Dictionary    | [get_guild_member(guild_id: String, member_id: String)](#discordbot-get-guild-member)                      |
+  | Array         | [get_reactions(message, custom_emoji: String)](#discordbot-get-reactions)                                  |
+  | void          | [login()](#discordbot-login)                                                                               |
+  | Permissions   | [permissions_for(user_id: String, channel_id: String)](#discordbot-permissions-for)                        |
+  | Permissions   | [permissions_in(channel_id: String)](#discordbot-permissions-in)                                           |
+  | int           | [remove_member_role(guild_id: String, member_id: String, role_id: String)](#discordbot-remove-member-role) |
+  | Message       | [reply(message: Message, content, options?: Dictionary)](#discordbot-reply)                                |
+  | Message       | [send(message_or_channelid: Variant, content, options?: Dictionary)](#discordbot-send)                     |
+  | void          | [set_presence(options: Dictionary)](#discordbot-set-presence)                                              |
+  | Dictionary    | [start_thread(message: Message, name: String, duration?: int)](#discordbot-start-thread)                   |
 
 ## Signals
+  See [Discord Gateway Intents](https://discord.com/developers/docs/topics/gateway#commands-and-events-gateway-events)
   * bot_ready(bot: DiscordBot)
     <br>Emitted when the bot is logged in to Discord.
     <br>**bot**: The Discord bot itself
@@ -71,6 +76,22 @@ The main Node which interacts with the Discord API.
     <br>Emitted when any message was deleted.
     <br>**bot**: The Discord bot itself
     <br>**message**: The message that was deleted
+  * message_reaction_add(bot: DiscordBot, data: Dictionary)
+    <br>Emitted when a user reacts to a message.
+    <br>**bot**: The Discord bot itself
+    <br>**data**: Data emitted with the event (See [Event Fields](https://discord.com/developers/docs/topics/gateway#message-reaction-add-message-reaction-add-event-fields))
+  * message_reaction_remove(bot: DiscordBot, data: Dictionary)
+    <br>Emitted when a user removes a reaction from a message.
+    <br>**bot**: The Discord bot itself
+    <br>**data**: Data emitted with the event (See [Event Fields](https://discord.com/developers/docs/topics/gateway#message-reaction-remove-message-reaction-remove-event-fields))
+  * message_reaction_remove_all(bot: DiscordBot, data: Dictionary)
+    <br>Emitted when a explicitly removes all reactions from a message.
+    <br>**bot**: The Discord bot itself
+    <br>**data**: Data emitted with the event (See [Event Fields](https://discord.com/developers/docs/topics/gateway#message-reaction-remove-all-message-reaction-remove-all-event-fields))
+  * message_reaction_remove_emoji(bot: DiscordBot, data: Dictionary)
+    <br>Emitted when a bot removes all instances of a given emoji from the reactions of a message.
+    <br>**bot**: The Discord bot itself
+    <br>**data**: Data emitted with the event (See [Event Fields](https://discord.com/developers/docs/topics/gateway#message-reaction-remove-emoji-message-reaction-remove-emoji))
   * guild_create(bot: DiscordBot, guild: Dictionary)
     <br>Emitted when the bot joins a new guild
     <br>**bot**: The Discord bot itself
@@ -131,7 +152,7 @@ The main Node which interacts with the Discord API.
         that it can get the channel_id of that message and send the new
         message to that same channel
         """
-        bot.send(message, 'hello')
+        bot.send(message, "hello")
         # or
         # bot.send("453816730284851201", "hello")
     ```
@@ -158,7 +179,7 @@ The main Node which interacts with the Discord API.
     # Make a new embed
     var embed = Embed.new().set_description("Hello")
     
-    bot.send(message, 'hello', {"embeds": [embed]})
+    bot.send(message, "hello", {"embeds": [embed]})
     ```
 
     Send only a image file
@@ -432,6 +453,126 @@ The main Node which interacts with the Discord API.
     bot.send(dm_channel.id, "Hey this is a dm")
     ```
 
+* ### <a name="discordbot-create-reaction"></a>create_reaction(message, custom_emoji: String) -> int:
+    Creates a reaction for the message. Returns the http response code (204 is success).
+
+    > Note: ONLY CUSTOM EMOJIS ARE SUPPORTED since Godot can't handle unicode emojis. Pass only the Id of the custom emoji to `custom_emoji`.
+
+    > Note: This requires the `READ_MESSAGE_HISTORY` permission. Additionally, if nobody else has reacted to the message using this emoji, this endpoint requires the `ADD_REACTIONS` permission to be present on the current user
+
+    #### Examples
+    React with an animated parrot
+    ```GDScript
+    bot.create_reaction(message, "565171769187500032")
+    ```
+
+    React with an animated parrot and a white checkmark in order
+    ```GDScript
+    yield(bot.create_reaction(message, "completed") # animated parrot
+    yield(bot.create_reaction(message, "556051807504433152"), "completed") # white checkmark
+    ```
+
+    React without using the entire Message object
+    ```GDScript
+    yield(bot.create_reaction({"id": message.id, "channel_id": message.channel_id}, "565171769187500032"), "completed")
+    ```
+
+* ### <a name="discordbot-delete-reaction"></a>delete_reaction(message, custom_emoji: String, userid?: String) -> int:
+    Deletes the reaction of an emoji of the bot or a specific user for the message. Returns the http response code (204 is success).
+
+    > Note: ONLY CUSTOM EMOJIS ARE SUPPORTED since Godot can't handle unicode emojis. Pass only the Id of the custom emoji to `custom_emoji`.
+
+    > Note: This requires the `MANAGE_MESSAGES` permission
+
+    userid: The user id of the user to delete the reaction from. If not provided, the bot's reaction will be removed.
+
+    #### Examples
+    Delete the bot's reaction of an animated parrot
+    ```GDScript
+    # First react to the message
+    yield(bot.create_reaction(message, "565171769187500032"), "completed")
+    
+    # Then delete that reaction
+    yield(bot.delete_reaction(message, "565171769187500032"), "completed")
+    ```
+
+    Delete the bot's reaction of an animated parrot and a white checkmark in order
+    ```GDScript
+    # First react to the message
+    yield(bot.create_reaction(message, "565171769187500032"), "completed") # animated parrot
+    yield(bot.create_reaction(message, "556051807504433152"), "completed") # white checkmark
+
+    # Then delete those reactions
+    yield(bot.delete_reaction(message, "565171769187500032"), "completed")
+    yield(bot.delete_reaction(message, "556051807504433152"), "completed")
+    ```
+
+    Delete the reaction of the user
+    ```GDScript
+    # First react to the message with an animated parrot
+    yield(bot.create_reaction(message, "565171769187500032"), "completed")
+
+    # Wait for some time so the user can also react with the same emoji
+    yield(get_tree().create_timer(2), "timeout")
+
+    # Then delete the user's reaction
+    yield(bot.delete_reaction(message, "565171769187500032", message.author.id), "completed")
+    ```
+
+    Delete the reaction of the user as soon as it was reacted to
+    ```GDScript
+    # This method is connected to the DiscordBot.message_reaction_add signal
+    func _on_DiscordBot_message_reaction_add(bot: DiscordBot, data: Dictionary):
+        # Make sure the emoji was a CUSTOM EMOJI
+        if !data.emoji.id:
+            return
+
+        # Make sure it's not the bot's reaction
+        if data.member.user.id == bot.user.id:
+            return
+
+        # Delete the user's reaction to the CUSTOM EMOJI
+        bot.delete_reaction(data, data.emoji.id, data.member.user.id)
+    ```
+
+* ### <a name="discordbot-delete-reactions"></a>delete_reactions(message, custom_emoji: String) -> int:
+    Deletes all reactions of the emoji on the message. Returns the http response code (204 is success).
+
+    > Note: ONLY CUSTOM EMOJIS ARE SUPPORTED since Godot can't handle unicode emojis. Pass only the Id of the custom emoji to `custom_emoji`.
+
+    > Note: This requires the `MANAGE_MESSAGES` permission
+
+    #### Examples
+    Delete all reactions on the animated parrot emoji the mesasge
+    ```GDScript
+    # First react to the message with the animated parrot
+    yield(bot.create_reaction(message, "565171769187500032"), "completed")
+
+    # Wait for some time so the user can also react with the same emoji
+    yield(get_tree().create_timer(2), "timeout")
+
+    # Then delete the two reactions on the animated parrot emoji: the bot's and the user's
+    yield(bot.delete_reactions(message, "565171769187500032"), "completed")
+    ```
+
+* ### <a name="discordbot-get-reactions"></a>get_reactions(message, custom_emoji: String) -> Array:
+    Returns a list of users that reacted with this emoji.
+
+    > Note: ONLY CUSTOM EMOJIS ARE SUPPORTED since Godot can't handle unicode emojis. Pass only the Id of the custom emoji to `custom_emoji`.
+
+    #### Examples
+    Get the list of users who reacted to the animated parrot emoji
+    ```GDScript
+    var reacted_users = yield(bot.get_reactions(message, '565171769187500032'), 'completed')
+    print(reacted_users)
+    
+    # Note this returns the user as a Dictionary, if you want is as a User object use the following:
+    for userdata in reacted_users:
+        var user: User = User.new(bot, userdata)
+        print(user)
+    ```
+
+
 <br>
 <br>
 <br>
@@ -542,10 +683,10 @@ Represents a user on Discord.
 ## Methods
   | Returns       | Definition                                                                   |
   | ------------- | ---------------------------------------------------------------------------- |
-  | String        | [get_display_avatar_url(options?: Dictionary)](#user-get-display-avatar-url) |
+  | PoolByteArray | [get_default_avatar()](#user-get-default-avatar)                             |
   | String        | [get_default_avatar_url()](#user-get-default-avatar-url)                     |
   | PoolByteArray | [get_display_avatar(options?: Dictionary)](#user-get-display-avatar)         |
-  | PoolByteArray | [get_default_avatar()](#user-get-default-avatar)                             |
+  | String        | [get_display_avatar_url(options?: Dictionary)](#user-get-display-avatar-url) |
 
 ## Method Descriptions
 * ### <a name="user-get-display-avatar-url"></a>get_display_avatar_url(options?: Dictionary) -> String
@@ -555,11 +696,11 @@ Represents a user on Discord.
     options: Dictionary 
     ```GDScript
     {
-		format: String, one of "webp", "png", "jpg", "jpeg", "gif" (default "png"),
-		size: int, one of 16, 32, 64, 128, 256, 512, 1024, 2048, 4096 (default 256),
-		dynamic: bool, if true the format will automatically change to gif 
+        format: String, one of "webp", "png", "jpg", "jpeg", "gif" (default "png"),
+        size: int, one of 16, 32, 64, 128, 256, 512, 1024, 2048, 4096 (default 256),
+        dynamic: bool, if true the format will automatically change to gif 
                        for animated avatars (default false)
-	}
+    }
     ```
 
     #### Examples
@@ -582,11 +723,11 @@ Represents a user on Discord.
     options: Dictionary 
     ```GDScript
     {
-		format: String, one of "webp", "png", "jpg", "jpeg", "gif" (default "png"),
-		size: int, one of 16, 32, 64, 128, 256, 512, 1024, 2048, 4096 (default 256),
-		dynamic: bool, if true the format will automatically change to gif 
+        format: String, one of "webp", "png", "jpg", "jpeg", "gif" (default "png"),
+        size: int, one of 16, 32, 64, 128, 256, 512, 1024, 2048, 4096 (default 256),
+        dynamic: bool, if true the format will automatically change to gif 
                        for animated avatars (default false)
-	}
+    }
     ```
 
     #### Examples
@@ -725,21 +866,21 @@ field: Dictionary (See [Discord Embed Field Structure](https://discord.com/devel
 ## Methods
   | Returns | Definition                                                                                              |
   | ------- | ------------------------------------------------------------------------------------------------------- |
-  | Embed   | [set_title(title: String)](#embed-set-title)                                                            |
-  | Embed   | [set_type(type: String)](#embed-set-type)                                                               |
-  | Embed   | [set_description(description: String)](#embed-set-description)                                          |
-  | Embed   | [set_url(url: String)](#embed-set-url)                                                                  |
-  | Embed   | [set_timestamp(timestamp: String)](#embed-set-timestamp)                                                |
+  | Embed   | [add_field(name: String, value: String, inline?: bool)](#embed-add-field)                               |
+  | void    | [print()](#embed-print)                                                                                 |
+  | Embed   | [set_author(name: String, url?: String, icon_url?: String, proxy_icon_url?: String)](#embed-set-author) |
   | Embed   | [set_color(color: Variant)](#embed-set-color)                                                           |
+  | Embed   | [set_description(description: String)](#embed-set-description)                                          |
   | Embed   | [set_footer(text: String, icon_url?: String, proxy_icon_url?: String)](#embed-set-footer)               |
   | Embed   | [set_image(url: String, width?: int, height?: int, proxy_url?: String)](#embed-set-image)               |
-  | Embed   | [set_thumbnail(url: String, width?: int, height?: int, proxy_url?: String)](#embed-set-thumbnail)       |
-  | Embed   | [set_video(url: String, width?: int, height?: int, proxy_url?: String)](#embed-set-video)               |
   | Embed   | [set_provider(name: String, url?: String)](#embed-set-provider)                                         |
-  | Embed   | [set_author(name: String, url?: String, icon_url?: String, proxy_icon_url?: String)](#embed-set-author) |
-  | Embed   | [add_field(name: String, value: String, inline?: bool)](#embed-add-field)                               |
+  | Embed   | [set_thumbnail(url: String, width?: int, height?: int, proxy_url?: String)](#embed-set-thumbnail)       |
+  | Embed   | [set_timestamp(timestamp: String)](#embed-set-timestamp)                                                |
+  | Embed   | [set_title(title: String)](#embed-set-title)                                                            |
+  | Embed   | [set_type(type: String)](#embed-set-type)                                                               |
+  | Embed   | [set_url(url: String)](#embed-set-url)                                                                  |
+  | Embed   | [set_video(url: String, width?: int, height?: int, proxy_url?: String)](#embed-set-video)               |
   | Embed   | [slice_fields(index: int, delete_count?: int, replace_fields?: Array)](#embed-slice-fields)             |
-  | void    | [print()](#embed-print)                                                                                 |
 
   > Note: Getters are also defined for the above function which all return Dictionary
 
@@ -870,10 +1011,10 @@ field: Dictionary (See [Discord Embed Field Structure](https://discord.com/devel
     ```GDScript
     # Make the embed
     var embed = Embed.new()
-    embed.add_field('field 1', 'text 1')
-    embed.add_field('field 2', 'text 2')
-    embed.add_field('field 3', 'inline text 1', true)
-    embed.add_field('field 4', 'inline text 1', true)
+    embed.add_field("field 1", "text 1")
+    embed.add_field("field 2", "text 2")
+    embed.add_field("field 3", "inline text 1", true)
+    embed.add_field("field 4", "inline text 1", true)
 
     # Send the embed
     bot.send(message, {"embeds": [embed]})
@@ -935,9 +1076,9 @@ General purpose functions
     ```GDScript
     print(Helpers.is_num(15)) # Prints true
 
-	print(Helpers.is_num(15.5)) # Prints true
+    print(Helpers.is_num(15.5)) # Prints true
 
-	print(Helpers.is_num("15")) # Prints false
+    print(Helpers.is_num("15")) # Prints false
     ```
 
 * ### <a name="helpers-is-str"></a>is_str(value: Variant) -> bool
@@ -949,7 +1090,7 @@ General purpose functions
 
     print(Helpers.is_num("")) # Prints true
 
-	print(Helpers.is_num("15")) # Prints true
+    print(Helpers.is_num("15")) # Prints true
     ```
 
 * ### <a name="helpers-is-valid-str"></a>is_valid_str(value: Variant) -> bool
@@ -959,7 +1100,7 @@ General purpose functions
     ```GDScript
     print(Helpers.is_valid_str("15")) # Prints true
 
-	print(Helpers.is_valid_str("")) # Prints false
+    print(Helpers.is_valid_str("")) # Prints false
     ```
 
 * ### <a name="helpers-make-iso-str"></a>make_iso_string(datetime?: Dictionary) -> String
@@ -1127,20 +1268,20 @@ Represents an interaction.
 ## Methods
   | Returns | Definition                                                                                  |
   | ------- | ------------------------------------------------------------------------------------------- |
-  | bool    | [is_message_component()](#discordinteraction-is-message-component)                          |
-  | bool    | [is_button()](#discordinteraction-is-button)                                                |
-  | bool    | [is_select_menu()](#discordinteraction-is-select-menu)                                      |
-  | bool    | [in_guild()](#discordinteraction-in-guild)                                                  |
-  | Message | [fetch_reply()](#discordinteraction-fetch-reply)                                            |
-  | Variant | [reply(options: Dictionary)](#discordinteraction-reply)                                     |
-  | Variant | [edit_reply(options: Dictionary)](#discordinteraction-edit-reply)                           |
-  | Variant | [delete_reply()](#discordinteraction-delete-reply)                                          |
   | Variant | [defer_reply(options: Dictionary)](#discordinteraction-defer-reply)                         |
-  | Variant | [update(options: Dictionary)](#discordinteraction-update)                                   |
   | Variant | [defer_update(options: Dictionary)](#discordinteraction-defer-update)                       |
-  | Variant | [follow_up(options: Dictionary)](#discordinteraction-follow-up)                             |
-  | Variant | [edit_follow_up(message: Message, options: Dictionary)](#discordinteraction-edit-follow-up) |
   | Variant | [delete_follow_up(message: Message)](#discordinteraction-delete-follow-up)                  |
+  | Variant | [delete_reply()](#discordinteraction-delete-reply)                                          |
+  | Variant | [edit_follow_up(message: Message, options: Dictionary)](#discordinteraction-edit-follow-up) |
+  | Variant | [edit_reply(options: Dictionary)](#discordinteraction-edit-reply)                           |
+  | Message | [fh_reply()](#discordinteraction-fh-reply)                                                  |
+  | Variant | [follow_up(options: Dictionary)](#discordinteraction-follow-up)                             |
+  | bool    | [in_guild()](#discordinteraction-in-guild)                                                  |
+  | bool    | [is_button()](#discordinteraction-is-button)                                                |
+  | bool    | [is_message_component()](#discordinteraction-is-message-component)                          |
+  | bool    | [is_select_menu()](#discordinteraction-is-select-menu)                                      |
+  | Variant | [reply(options: Dictionary)](#discordinteraction-reply)                                     |
+  | Variant | [update(options: Dictionary)](#discordinteraction-update)                                   |
 
 ## Method Descriptions
 * ### <a name="discordinteraction-is-message-component"></a>is_message_component() -> bool
@@ -1268,8 +1409,8 @@ Represents an action row containing message components.
 | Returns          | Definition                                                                                                       |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------- |
 | MessageActionRow | [add_component(component: Variant))](#messageactionrow-add-component)                                            |
-| MessageActionRow | [slice_components(index: int, delete_count: int, replace_components?: Array)](#messageactionrow-slice-component) |
 | void             | [print())](#messageactionrow-print)                                                                              |
+| MessageActionRow | [slice_components(index: int, delete_count: int, replace_components?: Array)](#messageactionrow-slice-component) |
 
 
 ## Method Descriptions
