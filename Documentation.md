@@ -1,4 +1,5 @@
-**Version: 1.1.7**
+<a name="__goto-top"></a>
+**Version: 1.1.8**
 > For documenation of previous versions [Click here](https://github.com/3ddelano/discord.gd/wiki/Documentation/_history)
 
 > # Classes
@@ -12,6 +13,7 @@
 * ### [DiscordInteraction](#class-discordinteraction)
 * ### [MessageActionRow](#class-messageactionrow)
 * ### [MessageButton](#class-messagebutton)
+* ### [SelectMenu](#class-selectmenu)
 
 > Note: Classes not explicitly mentioned are of type Dictionary
 
@@ -315,7 +317,7 @@ The main Node which interacts with the Discord API.
     ```
     
 * ### <a name="discordbot-get-guild-icon"></a>get_guild_icon(guild_id: String, size?: int) -> PoolByteArray:
-    Gets the guild icon of the guild with id as `guild_id`
+    Returns the guild icon of the guild with id as `guild_id`
     It returns the raw bytes of the guild icon image.
 
     | Type | Parameter | Defaults | Description                                                                          |
@@ -690,7 +692,7 @@ Represents a user on Discord.
 
 ## Method Descriptions
 * ### <a name="user-get-display-avatar-url"></a>get_display_avatar_url(options?: Dictionary) -> String
-    Gets the url of the user's avatar icon
+    Returns the url of the user's avatar icon
     > Note: If the user has no avatar set, the default avatar url will be returned
 
     options: Dictionary 
@@ -712,10 +714,10 @@ Represents a user on Discord.
     ```
 
 * ### <a name="user-get-default-avatar-url"></a>get_default_avatar_url() -> String
-    Gets the url of the user's default avatar icon
+    Returns the url of the user's default avatar icon
     
 * ### <a name="user-get-display-avatar"></a>get_display_avatar(options?: Dictionary) -> PoolByteArray
-    Gets the raw bytes of the user's avatar icon
+    Returns the raw bytes of the user's avatar icon
     > Note: To get the avatar as an Image or ImageTexture use Helpers.to_png_image() and Helpers.to_image_texture()
 
     > Note: If the user has no avatar set, the default avatar will be returned
@@ -764,7 +766,7 @@ Represents a user on Discord.
     ```
 
 * ### <a name="user-get-default-avatar"></a>get_default_avatar() -> PoolByteArray
-    Gets the raw bytes of the user's default avatar icon
+    Returns the raw bytes of the user's default avatar icon
     > Note: To get the avatar as an Image or ImageTexture use Helpers.to_png_image() and Helpers.to_image_texture()
 
 <br>
@@ -1198,7 +1200,7 @@ Data structure that makes it easier to intract with a bitfield
     | Variant | bit       | The bit(s) to check for |
 
 * ### <a name="bitfield-missing"></a>missing(bit) -> Array
-  Gets all given bits that are missing from the bitfield.
+  Returns all given bits that are missing from the bitfield.
   > Note: Implemented by the extension class.
 
   | Type    | Parameter | Description             |
@@ -1448,6 +1450,7 @@ Represents an action row containing message components.
 
 > # Class: MessageButton
 ##### Inherits: None
+###### See [Discord Button Docs](https://discord.com/developers/docs/interactions/message-components#buttons)
 ```
 Represents a button message component.
 ```
@@ -1471,8 +1474,8 @@ Represents a button message component.
 ## Properties
   | Type       | Name      | Defaults | Description                              |
   | ---------- | --------- | -------- | ---------------------------------------- |
+  | String     | custom_id | ""       | The custom_id of the button              |
   | String     | label     | ""       | The label of the button                  |
-  | String     | custom_id | ""       | The label of the button                  |
   | String     | url       | ""       | The url of the button (LINK button only) |
   | bool       | disabled  | false    | Whether the button is disabled or not    |
   | Dictionary | emoji     | {}       | The emoji of the button                  |
@@ -1492,6 +1495,7 @@ Represents a button message component.
 | bool          | [get_disabled()](#messagebutton-get-disabled)                           |
 | MessageButton | [set_emoji(new_emoji: Dictionary)](#messagebutton-set-emoji)            |
 | Dictionary    | [get_emoji()](#messagebutton-get-emoji)                                 |
+| void          | [print()](#messagebutton-print)                                         |
 
 ## Method Descriptions
 * ### <a name="messagebutton-set-style"></a>set_style(style_type: MessageButton.STYLES) -> MessageButton:
@@ -1503,7 +1507,7 @@ Represents a button message component.
     var button = MessageButton.new().set_style(MessageButton.STYLES.LINK)
     ```
 * ### <a name="messagebutton-get-style"></a>get_style() -> String:
-    Gets the style of the button.
+    Returns the style of the button.
 
 * ### <a name="messagebutton-set-label"></a>set_label(new_label: String) -> MessageButton:
     Sets the label of the button.
@@ -1514,7 +1518,7 @@ Represents a button message component.
     var button = MessageButton.new().set_label("Click Me")
     ```
 * ### <a name="messagebutton-get-label"></a>get_label() -> String:
-    Gets the label of the button.
+    Returns the label of the button.
 
 * ### <a name="messagebutton-set-custom-id"></a>set_custom_id(new_custom_id: String) -> MessageButton:
     Sets the custom_id of the button.
@@ -1525,19 +1529,19 @@ Represents a button message component.
     var button = MessageButton.new().set_custom_id("primary_button")
     ```
 * ### <a name="messagebutton-get-custom-id"></a>get_custom_id() -> String:
-    Gets the custom_id of the button.
+    Returns the custom_id of the button.
 
 * ### <a name="messagebutton-set-url"></a>set_url(new_url: String) -> MessageButton:
     Sets the url of the button.
 
 * ### <a name="messagebutton-get-url"></a>get_url() -> String:
-    Gets the url of the button.
+    Returns the url of the button.
 
 * ### <a name="messagebutton-set-disabled"></a>set_disabled(new_value: bool) -> MessageButton:
     Sets the disabled state of the button.
 
 * ### <a name="messagebutton-get-disabled"></a>get_disabled() -> bool:
-    Gets whether the button is disabled or not.
+    Returns whether the button is disabled or not.
 
 * ### <a name="messagebutton-set-emoji"></a>set_emoji(new_emoji: Dictionary) -> MessageButton:
     Sets the emoji of the button.
@@ -1589,4 +1593,202 @@ Represents a button message component.
 * ### <a name="messagebutton-get-emoji"></a>get_emoji() -> Dictionary:
     Get the emoji of the button if it has one.
 
-#### [Goto Top](#class-discordbot)
+* ### <a name="messagebutton-print"></a>print() -> void:
+    Prints the MessageButton.
+    > Note: Use this instead of `print(MessageButton)`
+
+## Handling MessageButton Interactions
+MessageButton interactions are received via the `DiscordBot.interaction_create` signal.
+
+```GDScript
+func _on_discordbot_interaction_create(bot, interaction: DiscordInteraction):
+	# Make sure the interaction is only from a MessageButton
+	if interaction.is_button():
+		var custom_id = interaction.data.custom_id # Get the custom_id of the button
+
+		match custom_id:
+			"my_button1":
+				# Handle my_button1 logic here
+				interaction.reply({
+					"content": "You pressed my_button1"
+				})
+
+			"other_button2":
+				# Handle other_button2 logic here
+				pass
+		return
+```
+
+<br>
+<br>
+<br>
+<br>
+
+
+> # Class: SelectMenu
+##### Inherits: None
+###### See [Discord SelectMenu Docs](https://discord.com/developers/docs/interactions/message-components#select-menus)
+```
+Represents a select menu component.
+```
+## Description
+  Provides methods for customising a select menu.
+
+## Properties
+  | Type   | Name         | Defaults | Description                                         |
+  | ------ | ------------ | -------- | --------------------------------------------------- |
+  | String | custom_id    | ""       | The custom_id of the menu                           |
+  | Array  | options      | []       | The options of this menu                            |
+  | String | placeholder? | ""       | Optional placeholder to show if nothing is selected |
+  | int    | min_values?  | 1        | Minimum items that must be chosen                   |
+  | int    | max_values?  | 1        | Maximum items that must be chosen                   |
+  | bool   | disabled     | false    | Whether the menu is disabled or not                 |
+
+## Methods
+| Returns    | Definition                                                                           |
+| ---------- | ------------------------------------------------------------------------------------ |
+| SelectMenu | [set_custom_id(new_custom_id: String)](#selectmenu-set-custom-id)                    |
+| String     | [get_custom_id()](#selectmenu-get-custom-id)                                         |
+| SelectMenu | [add_option(value: String, label: String, data: Dictionary)](#selectmenu-add-option) |
+| SelectMenu | [set_options(options: Array)](#selectmenu-set-options)                               |
+| Array      | [get_options()](#selectmenu-get-options)                                             |
+| SelectMenu | [set_placeholder(new_placeholder: String)](#selectmenu-set-placeholder)              |
+| String     | [get_placeholder()](#selectmenu-get-placeholder)                                     |
+| SelectMenu | [set_min_values(new_min_values: int)](#selectmenu-set-min-values)                    |
+| int        | [get_min_values()](#selectmenu-get-min-values)                                       |
+| SelectMenu | [set_max_values(new_max_values: int)](#selectmenu-set-max-values)                    |
+| int        | [get_max_values()](#selectmenu-get-max-values)                                       |
+| SelectMenu | [set_disabled(new_value: bool)](#selectmenu-set-disabled)                            |
+| bool       | [get_disabled()](#selectmenu-get-disabled)                                           |
+| void       | [print()](#selectmenu-print)                                                         |
+
+## Method Descriptions
+* ### <a name="selectmenu-set-custom-id"></a>set_custom_id(new_custom_id: String) -> SelectMenu:
+    Sets the custom_id of the menu.
+
+* ### <a name="selectmenu-get-custom-id"></a>get_custom_id() -> String:
+    Returns the custom_id of the menu.
+
+* ### <a name="selectmenu-add-option"></a>add_option(value: String, label: String, data?: Dictionary) -> SelectMenu:
+    Add an option to the menu.
+
+    ###### See [Discord SelectMenu option docs](https://discord.com/developers/docs/interactions/message-components#select-menu-object-select-option-structure)
+    value - The dev-defined value of the option<br>
+    label - The user-facing name of the option<br>
+    data - Optional data for the option<br>
+    ```GDScript
+    {
+        # Only custom emojis are supported
+        emoji: {
+            id: "ID_OF_CUSTOM_EMOJI"
+        },
+        "description": String # Description of the option
+        "default": bool # Whether the option is selected by default
+    }
+    ```
+    
+    #### Examples
+    Send a menu with a single option
+    ```GDScript
+    var menu = SelectMenu.new().set_custom_id("menu1")
+    menu.set_placeholder("Select an option")
+
+    menu.add_option("my_custom_option", "Buy a Parrot", {
+        "description": "This is a nice parrot!",
+        "emoji": {"id": "565171769187500032"}, # Animated parrot emoji
+    })
+
+    var row = MessageActionRow.new().add_component(menu)
+    bot.send(message, {
+        "content": "Choose an item from the menu:",
+        "components": [row]
+    })
+    ```
+
+    Send a multi-select menu
+    ```GDScript
+    var menu = SelectMenu.new().set_custom_id("menu1")
+    menu.set_placeholder("Select an option")
+
+    # Add first option
+    menu.add_option("parrot_option", "Buy a Parrot", {
+        "description": "This is a nice parrot!",
+        "emoji": {"id": "565171769187500032"}, # Animated parrot emoji
+    })
+
+    # Add second option
+    menu.add_option("green_checkmark_option", "A checkmark", {
+        "description": "A nice green checkmark",
+        "emoji": {"id": "556051807504433152"} # Green checkmark emoji
+    })
+
+    # Set the max selectable items to 2
+    menu.set_max_values(2)
+
+    var row = MessageActionRow.new().add_component(menu)
+    bot.send(message, {
+        "content": "Choose item(s) from the menu:",
+        "components": [row]
+    })
+    ```
+
+* ### <a name="selectmenu-set-options"></a>set_options(new_options: Array) -> SelectMenu:
+    (For advanced users)<br>
+    Directly set the options of the menu by providing a Array of SelectMenu option.
+
+* ### <a name="selectmenu-get-options"></a>get_options() -> Array:
+    Returns the options of the menu.
+
+* ### <a name="selectmenu-set-placeholder"></a>set_placeholder(new_placeholder: String) -> SelectMenu:
+    Sets the placeholder of the menu.
+
+* ### <a name="selectmenu-get-placeholder"></a>get_placeholder() -> String:
+    Returns the placeholder of the menu.
+
+* ### <a name="selectmenu-set-min-values"></a>set_min_values(new_min_values: int) -> SelectMenu:
+    Sets the min_values of the menu.
+
+* ### <a name="selectmenu-get-min-values"></a>get_min_values() -> int:
+    Returns the min_values of the menu.
+
+* ### <a name="selectmenu-set-max-values"></a>set_max_values(new_max_values: int) -> SelectMenu:
+    Sets the max_values of the menu.
+
+* ### <a name="selectmenu-get-max-values"></a>get_max_values() -> int:
+    Returns the max_values of the menu.
+
+* ### <a name="selectmenu-set-disabled"></a>set_disabled(new_value: bool) -> SelectMenu:
+    Sets the disabled state of the menu.
+
+* ### <a name="selectmenu-get-disabled"></a>get_disabled() -> bool:
+    Returns whether the menu is disabled or not.
+
+* ### <a name="selectmenu-print"></a>print() -> void:
+    Prints the SelectMenu.
+    > Note: Use this instead of `print(SelectMenu)`
+
+## Handling SelectMenu Interactions
+SelectMenu interactions are received via the `DiscordBot.interaction_create` signal.
+
+```GDScript
+func _on_discordbot_interaction_create(bot, interaction: DiscordInteraction):
+	# Make sure the interaction is only from a SelectMenu
+	if interaction.is_select_menu():
+		var custom_id = interaction.data.custom_id # Get the custom_id of the menu
+		var values = interaction.data.values # Get the selected options
+
+		match custom_id:
+			"menu1":
+				# Handle menu1 logic here
+				var msg = "You selected `" + PoolStringArray(values).join("`, `") + '`'
+				interaction.reply({
+					"content": msg
+				})
+
+			"menu2":
+				# Handle menu2 logic here
+				pass
+		return
+```
+
+#### [Goto Top](#__goto-top)
