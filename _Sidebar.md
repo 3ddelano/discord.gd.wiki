@@ -12,5 +12,6 @@
 * #### [DiscordInteraction](./Documentation/#class-discordinteraction)
 * #### [MessageActionRow](./Documentation/#class-messageactionrow)
 * #### [MessageButton](./Documentation/#class-messagebutton)
+* #### [SelectMenu](./Documentation/#class-selectmenu)
 ### [Examples](https://github.com/3ddelano/discord_gd_examples)
 ### [Common Erorrs](./Common-Errors)
